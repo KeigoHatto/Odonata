@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://getodonata.com/privacy.html">
+<!-- hreflang は日英の双方に同じ3行を置く。x-default は主要市場である日本語版を指す（§14-4） -->
+<link rel="alternate" hreflang="ja" href="https://getodonata.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://getodonata.com/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://getodonata.com/privacy.html">
 <!-- OGP / X Card：og:title は title、og:description は description、og:url は canonical と対応させる -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Odonata">
@@ -184,7 +188,7 @@
       <span class="nav-actions" data-ga-location="header">
         <!-- 言語切替。ページごとに遷移先が違うため、下のプレースホルダを
              build-partials.mjs がページ単位で差し替える。英語版が無いページは空になる。 -->
-        <span class="nav-lang"></span>
+        <span class="nav-lang"><span lang="ja" aria-current="true">日本語</span><span aria-hidden="true">|</span><a href="/en/privacy.html" lang="en" hreflang="en">English</a></span>
         <a class="nav-login" href="https://app.getodonata.com/login">ログイン</a>
         <a class="nav-cta" href="https://odonata-demo.onrender.com/login" target="_blank" rel="noopener" data-demo="nav">デモを見る<span class="sr-only">（新しいタブで開きます）</span></a>
         <a class="nav-cta2" href="contact.html">資料請求・お問い合わせ</a>

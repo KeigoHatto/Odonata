@@ -47,6 +47,9 @@ const PAIRS = [
   ['approach.html', 'en/approach.html'],
   ['company.html', 'en/company.html'],
   ['contact.html', 'en/contact.html'],
+  // 英語版は参考訳（日本語版が正文）。注記は各 en ページの h1 直下に置いている
+  ['privacy.html', 'en/privacy.html'],
+  ['terms.html', 'en/terms.html'],
 ];
 const href = (p) => p === 'index.html' ? '/' : p === 'en/index.html' ? '/en/' : `/${p}`;
 // 現在の言語はリンクにせず span にして aria-current="true" を付ける

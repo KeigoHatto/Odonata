@@ -284,7 +284,7 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 - [x] **P60** `privacy.html`：本文を 11/30 版に差し替え（目次 sec-1〜16、title・description）
   - 旧PPの第7条（id="player-data"）が無くなるため、service-platform.html・en/service-platform.html のリンクからアンカーだけ外した
 - [x] **P61** `terms.html`（新規）：利用規約（目次 art-1〜29、末尾の右寄せブロック、hreflang）
-- [ ] **P62** `en/privacy.html`・`en/terms.html`（新規）：参考訳の注記と日本語版へのリンク、hreflang の相互参照
+- [x] **P62** `en/privacy.html`・`en/terms.html`（新規）：参考訳の注記と日本語版へのリンク、hreflang の相互参照
 - [ ] **P63** フッター（partials・単独ページ）に「利用規約」「Terms of Use」、contact.html の同意文の確認
 - [ ] **P64** sitemap（terms・en/terms・en/privacy）、`npm run seo` の privacy.html の一時例外を外す
 - [ ] **P65** 本文の一致確認・check / seo / a11y・push・本番確認

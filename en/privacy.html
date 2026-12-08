@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://getodonata.com/en/privacy.html">
+<!-- hreflang は日英の双方に同じ3行を置く。x-default は主要市場である日本語版を指す（§14-4） -->
+<link rel="alternate" hreflang="ja" href="https://getodonata.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://getodonata.com/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://getodonata.com/privacy.html">
+<!-- OGP / X Card：og:title は title、og:description は description、og:url は canonical と対応させる -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Odonata">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="Privacy Policy | Odonata Inc.">
+<meta property="og:description" content="Privacy Policy of Odonata Inc. for &quot;Odonata&quot; and the company website (reference translation).">
+<meta property="og:url" content="https://getodonata.com/en/privacy.html">
+<meta property="og:image" content="https://getodonata.com/assets/og-default-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Odonata — football data analysis and performance platform">
+<meta name="twitter:card" content="summary_large_image">
+<title>Privacy Policy | Odonata Inc.</title>
+<!-- #partial:analytics -->
+<!-- アクセス解析（単一ソース：partials/analytics.html → tools/build-partials.mjs で全ページのヘッド内へ同期）
+     GA4 の測定IDを変更するときは、このファイルの2箇所だけを書き換えて同期を実行する（Clarity のIDは1箇所）。
+     計測タグ（GA4・Clarity）以外の外部スクリプトはここにも足さない。 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X3FK9YCZG5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X3FK9YCZG5');
+</script>
+<!-- Microsoft Clarity（公式スニペット。async で読み込む）。プロジェクトIDはこの1箇所だけで管理する。
+     ローカルでの確認作業が録画に混ざらないよう、localhost / 127.0.0.1 / file: では読み込まない（a11y検査も対象外になる）。
+     入力内容はマスクする（フォーム欄の data-clarity-mask と Clarity 側の設定の二重）。記載は privacy.html と docs/analytics.md -->
+<script>
+  (function (c, l, a, r, i, t, y) {
+    if (l.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.location.hostname)) { return; }
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'yo97743hnq');
+</script>
+<script>
+  /* 主要なクリックの計測。onclick 属性は使わず addEventListener でまとめて拾う。
+     gtag が無い環境（広告ブロッカー等）でもエラーにならないようガードする。 */
+  (function () {
+    var send = function (name, params) {
+      if (typeof gtag === 'function') { gtag('event', name, params || {}); }
+    };
+    /* 押された場所を特定する。data-ga-location → ヘッダー/フッター → セクションid → ページ名 の順 */
+    var whereFrom = function (el) {
+      var tagged = el.closest('[data-ga-location]');
+      if (tagged) { return tagged.getAttribute('data-ga-location'); }
+      if (el.closest('header.site, header')) { return 'header'; }
+      if (el.closest('footer.site, footer')) { return 'footer'; }
+      var sec = el.closest('section[id]');
+      if (sec) { return sec.id; }
+      var page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+      return page + '_page';
+    };
+    /* イベント名と送る条件の一覧は docs/analytics.md。遷移は妨げない。イベントを送るだけ */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-track], a[href]');
+      if (!a) { return; }
+      /* 明示指定：<a data-track="イベント名" data-location="位置">。ボタンが増えても HTML に属性を足すだけで済むように、
+         下の自動判定より優先する。data-location が無ければ whereFrom で補う */
+      var track = a.getAttribute('data-track');
+      if (track) { send(track, { location: a.getAttribute('data-location') || whereFrom(a) }); return; }
+      var href = a.getAttribute('href') || '';
+      /* デモ環境（外部）への直リンク。位置は data-demo の値（nav / hero / cta_bottom / footer / demo_page / contact）。
+         URLではなく属性で判定するのは、デモURLを tools/build-partials.mjs の1か所だけで管理するため */
+      if (a.hasAttribute('data-demo')) { send('click_demo', { location: a.getAttribute('data-demo') }); }
+      else if (/(^|\/)contact\.html(\?|#|$)/.test(href)) { send('click_contact', { location: whereFrom(a) }); }
+      /* ログイン（別サブドメインへの遷移）。gtag は sendBeacon を使うため遷移中でも送信される */
+      else if (/^https?:\/\/app\.getodonata\.com/.test(href)) { send('click_login', { location: whereFrom(a) }); }
+    });
+    /* お問い合わせフォームの送信完了。purpose は目的の英字ID（option の data-lead）。
+       日本語の選択肢文言をそのまま送ると日英で別の値として集計されるため、IDで送る */
+    document.addEventListener('odonata:lead', function (e) {
+      var purpose = e.detail && e.detail.purpose;
+      send('generate_lead', purpose ? { purpose: purpose } : {});
+    });
+  })();
+</script>
+<!-- /#partial:analytics -->
+<meta name="description" content="Privacy Policy of Odonata Inc. for &quot;Odonata&quot; and the company website (reference translation).">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#071A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://getodonata.com/en/"},
+    {"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://getodonata.com/en/privacy.html"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- #partial:icons -->
+<!-- 全ページ共通アイコンスプライト（単一ソース：partials/icons.html） -->
+<!-- ダウンロードアイコン（i-download）は改修方針により全ページで廃止 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><line x1="6.6" y1="6.6" x2="12" y2="12"/><line x1="17.4" y1="5.6" x2="12" y2="12"/><line x1="12" y1="12" x2="7" y2="18"/><line x1="12" y1="12" x2="17.6" y2="17.6"/><circle cx="6.6" cy="6.6" r="2"/><circle cx="17.4" cy="5.6" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="7" cy="18" r="2"/><circle cx="17.6" cy="17.6" r="2"/></symbol>
+  <symbol id="i-hub" viewBox="0 0 24 24"><line x1="12" y1="12" x2="5" y2="5"/><line x1="12" y1="12" x2="19" y2="6"/><line x1="12" y1="12" x2="5" y2="19"/><line x1="12" y1="12" x2="19" y2="18"/><circle cx="12" cy="12" r="2.7"/><circle cx="5" cy="5" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="18" r="1.8"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="2,13 7,13 9.2,6.5 12,17.5 14.6,11 16.6,13 22,13"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5 a2.1 2.1 0 0 1 3 3 L7.5 18.5 l-4 1 1-4 Z"/><line x1="13.7" y1="6.3" x2="17.7" y2="10.3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><polyline points="4,4 4,20 20,20"/><polyline points="7.5,15 11,10.5 14,13 19,6.5"/><circle cx="7.5" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="19" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"/><path d="M8 13.5 a5.6 5.6 0 0 1 8 0"/><path d="M5.3 10.6 a9.4 9.4 0 0 1 13.4 0"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12,8 15.3,10.4 14,14.3 10,14.3 8.7,10.4"/><line x1="12" y1="8" x2="12" y2="4.5"/><line x1="15.3" y1="10.4" x2="18.5" y2="9.2"/><line x1="14" y1="14.3" x2="16" y2="17.3"/><line x1="10" y1="14.3" x2="8" y2="17.3"/><line x1="8.7" y1="10.4" x2="5.5" y2="9.2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.1" fill="none"/><circle cx="15" cy="12" r="2.1" fill="none"/><circle cx="8" cy="17" r="2.1" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 L19 6 V11 C19 16 16 19 12 21 C8 19 5 16 5 11 V6 Z"/><polyline points="9,12 11,14 15,9.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="5,12.5 10,17 19,6.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3 H14 L18 7 V21 H6.5 Z"/><polyline points="14,3 14,7 18,7"/><line x1="9.2" y1="12" x2="15.3" y2="12"/><line x1="9.2" y1="16" x2="13.5" y2="16"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.7 19 a5.3 5.3 0 0 1 10.6 0"/><circle cx="17.2" cy="9" r="2.3"/><path d="M16 19 a4.4 4.4 0 0 1 5.6 -3.8"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><polyline points="4,8 16,8"/><polyline points="13,5 16,8 13,11"/><polyline points="20,16 8,16"/><polyline points="11,13 8,16 11,19"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5 C10 4.8 7 4.5 4 5.5 V18.5 C7 17.5 10 17.8 12 19.5"/><path d="M12 6.5 C14 4.8 17 4.5 20 5.5 V18.5 C17 17.5 14 17.8 12 19.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 L21 19 H3 Z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3 L13.6 9.4 L20 11 L13.6 12.6 L12 19 L10.4 12.6 L4 11 L10.4 9.4 Z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18 a8 8 0 0 1 16 0"/><line x1="12" y1="18" x2="15.5" y2="11.5"/><circle cx="12" cy="18" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12 C5 7 9 4.8 12 4.8 C15 4.8 19 7 21.5 12 C19 17 15 19.2 12 19.2 C9 19.2 5 17 2.5 12 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 3.5 h4"/><path d="M10.8 3.5 V9 L5.5 18.5 a1.6 1.6 0 0 0 1.4 2.4 h10.2 a1.6 1.6 0 0 0 1.4 -2.4 L13.2 9 V3.5"/><line x1="8.2" y1="14" x2="15.8" y2="14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><polyline points="4.5,7.5 12,13 19.5,7.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11 V6.5 a1.5 1.5 0 0 1 3 0 V10 M10 10 V5 a1.5 1.5 0 0 1 3 0 V10 M13 10 V6 a1.5 1.5 0 0 1 3 0 V11 M16 11 a1.5 1.5 0 0 1 3 1 c0 3-1 5-2.5 6.5 A6.5 6.5 0 0 1 12 21 c-2.6 0-4.3-1-5.4-2.8 L4.2 14 a1.4 1.4 0 0 1 2.3-1.5 L7.5 14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 L12 4 L20 11"/><path d="M6 9.8 V20 H18 V9.8"/><line x1="10.2" y1="20" x2="10.2" y2="15"/><line x1="13.8" y1="20" x2="13.8" y2="15"/><line x1="10.2" y1="15" x2="13.8" y2="15"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><line x1="4" y1="9.2" x2="20" y2="9.2"/><line x1="8" y1="3" x2="8" y2="6"/><line x1="16" y1="3" x2="16" y2="6"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="13.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><rect x="9" y="2.6" width="6" height="3.6" rx="1.2"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="15" x2="13.5" y2="15"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><line x1="3" y1="9" x2="3" y2="15"/><line x1="6" y1="7" x2="6" y2="17"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="18" y1="7" x2="18" y2="17"/><line x1="21" y1="9" x2="21" y2="15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><polygon points="10.2,8.4 16,12 10.2,15.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.4 10.5 V7.6 a3.6 3.6 0 0 1 7.2 0 V10.5"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <!-- 意味が一目で分かるピクトグラム（Phase 4 の方針に沿って追加） -->
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21 C12 21 5.5 14.6 5.5 10 a6.5 6.5 0 0 1 13 0 C18.5 14.6 12 21 12 21 Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-cone" viewBox="0 0 24 24"><path d="M12 3.5 L18 18 H6 Z"/><line x1="4" y1="20.5" x2="20" y2="20.5"/><line x1="9.4" y1="11" x2="14.6" y2="11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"/><line x1="12" y1="8.4" x2="12" y2="15.6"/><line x1="8.4" y1="12" x2="15.6" y2="12"/></symbol>
+  <symbol id="i-growth" viewBox="0 0 24 24"><circle cx="6.4" cy="17.6" r="2.4"/><polyline points="10,15 14,11 16.5,13.5 21,7"/><polyline points="21,11.5 21,7 16.5,7"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="1.6" transform="rotate(-12 12 12)"/><line x1="7.4" y1="9.6" x2="8.2" y2="12.2"/><line x1="11.2" y1="8.8" x2="12" y2="11.4"/><line x1="15" y1="8" x2="15.8" y2="10.6"/></symbol>
+  <symbol id="i-height" viewBox="0 0 24 24"><line x1="4.5" y1="3.5" x2="4.5" y2="20.5"/><polyline points="2.4,5.6 4.5,3.5 6.6,5.6"/><polyline points="2.4,18.4 4.5,20.5 6.6,18.4"/><circle cx="14.6" cy="6.4" r="2.4"/><path d="M14.6 9.4 v6 M11.6 20.5 l3 -5.1 3 5.1 M11.4 12 h6.4"/></symbol>
+  <symbol id="i-versus" viewBox="0 0 24 24"><circle cx="6.6" cy="7.4" r="2.6"/><path d="M2.6 19 a4 4 0 0 1 8 0"/><circle cx="17.4" cy="7.4" r="2.6"/><path d="M13.4 19 a4 4 0 0 1 8 0"/><line x1="12" y1="3.5" x2="12" y2="20.5" stroke-dasharray="2.4 2.6"/></symbol>
+  <symbol id="i-mind" viewBox="0 0 24 24"><path d="M15.4 20.4 V17.6 a6.6 6.6 0 1 0 -8.2 -6.4 c0 1.6 .6 2.6 1.4 3.6 .6 .8 .8 1.2 .8 2.2 v3.4"/><path d="M12 13.6 c-1.4 -1.2 -2.4 -2 -2.4 -3.1 a1.5 1.5 0 0 1 2.4 -1.1 a1.5 1.5 0 0 1 2.4 1.1 c0 1.1 -1 1.9 -2.4 3.1 z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke-dasharray="3 3"/><line x1="12" y1="8.2" x2="12" y2="15.8"/><line x1="8.2" y1="12" x2="15.8" y2="12"/></symbol>
+  <!-- 図解用の矢印：塗りつぶし三角（線の矢印 i-arrow とは用途を分ける） -->
+  <symbol id="i-arrow-solid" viewBox="0 0 24 24"><line x1="3" y1="12" x2="15" y2="12" stroke-width="2"/><path d="M14 6.5 L21 12 L14 17.5 z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3.2 L21 7.6 L12 12 L3 7.6 Z"/><polyline points="3,12 12,16.4 21,12"/><polyline points="3,16.4 12,20.8 21,16.4"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.8" y="4.2" width="18.4" height="12.6" rx="2.2"/><line x1="8.4" y1="20.4" x2="15.6" y2="20.4"/><line x1="12" y1="16.8" x2="12" y2="20.4"/><polyline points="6.6,12.6 9.4,9.4 11.8,11.6 15,7.6"/></symbol>
+</defs>
+</svg>
+<!-- /#partial:icons -->
+
+<!-- ═══════════ HEADER ═══════════ -->
+<!-- #partial:header -->
+<!-- 英語版 共通ヘッダー（単一ソース：partials/header-en.html → tools/build-partials.mjs で en/ 配下へ同期）
+     パスはすべてルート相対。en/ は1階層下なので相対パスだと解決先がずれるため。
+     英語版に無いページ（料金・ニュース・デモ）はナビに出さない（§14-5：存在しないURLへリンクしない）。 -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="nav-logo" href="/en/" aria-label="Odonata home"><img src="/assets/odonata-logo.png" alt="Odonata" width="286" height="96"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Global navigation">
+      <div class="nav-item">
+        <button type="button" class="nav-item-btn" aria-expanded="false" aria-controls="navServices">Services <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="sub-menu" id="navServices">
+          <a href="/en/service-analysis.html">Data Analysis &amp; Advisory</a>
+          <a href="/en/service-platform.html">Data Platform</a>
+        </div>
+      </div>
+      <a href="/en/research.html">Evidence &amp; Research</a>
+      <a href="/en/approach.html">Our Approach</a>
+      <a href="/en/company.html">About</a>
+      <span class="nav-actions" data-ga-location="header">
+        <span class="nav-lang"><a href="/privacy.html" lang="ja" hreflang="ja">日本語</a><span aria-hidden="true">|</span><span lang="en" aria-current="true">English</span></span>
+        <a class="nav-login" href="https://app.getodonata.com/login">Log in</a>
+        <!-- 英語版に demo.html は無いので、第1CTA（塗り）は Contact us にする -->
+        <a class="nav-cta" href="/en/contact.html">Contact us</a>
+      </span>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<!-- /#partial:header -->
+
+<main id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+        <li><a href="/en/">Home</a></li>
+        <li><span aria-current="page">Privacy Policy</span></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<div class="phero" style="padding:56px 0 60px">
+  <div class="wrap">
+    <h1 style="font-size:clamp(24px,3.6vw,36px)">Odonata Privacy Policy</h1>
+    <p class="lead policy-date">Established: November 30, 2026</p>
+    <p class="lead policy-trans-note"><em>This English version is a reference translation. The Japanese version is the official text and prevails in the event of any difference.</em><br>Japanese version: <a href="/privacy.html" lang="ja" hreflang="ja">プライバシーポリシー</a></p>
+  </div>
+</div>
+
+<section style="padding-top:56px">
+  <div class="wrap">
+    <div class="policy">
+      <p>Odonata Inc. (the "Company") recognizes the importance of protecting personal information and considers the proper handling and protection of users' personal information to be an important social responsibility. Accordingly, for "Odonata" provided by the Company (the "Service") and the Company Website, the Company complies with the Act on the Protection of Personal Information (the "APPI") and has established and publishes the following privacy policy (the "Policy").</p>
+      <p>Unless otherwise provided in the Policy, terms used in the Policy have the meanings given in the APPI and the <a href="/en/terms.html">Odonata Terms of Use</a> (the "Terms of Use").</p>
+      <nav class="policy-toc" aria-labelledby="policy-toc-title">
+        <h2 id="policy-toc-title">Contents</h2>
+        <ul>
+          <li><a href="#sec-1">1. Definitions of Personal Information</a></li>
+          <li><a href="#sec-2">2. Personal Information We Obtain</a></li>
+          <li><a href="#sec-3">3. Categories and Management of Data</a></li>
+          <li><a href="#sec-4">4. Purposes of Use of Personal Information</a></li>
+          <li><a href="#sec-5">5. Restrictions on Use of Personal Information</a></li>
+          <li><a href="#sec-6">6. Proper Acquisition of Personal Information</a></li>
+          <li><a href="#sec-7">7. Security Management of Personal Information</a></li>
+          <li><a href="#sec-8">8. Provision of Personal Information to Third Parties</a></li>
+          <li><a href="#sec-9">9. Entrustment of the Handling of Personal Information</a></li>
+          <li><a href="#sec-10">10. Joint Use of Personal Information</a></li>
+          <li><a href="#sec-11">11. Data with Names Deleted, and Statistical Data</a></li>
+          <li><a href="#sec-12">12. Procedures for Disclosure, Correction, Suspension of Use and Similar Requests Regarding Retained Personal Data</a></li>
+          <li><a href="#sec-13">13. Contact</a></li>
+          <li><a href="#sec-14">14. Use of Cookies and Similar Technologies</a></li>
+          <li><a href="#sec-15">15. Use of Access Analysis Tools (Company Website)</a></li>
+          <li><a href="#sec-16">16. Continuous Improvement</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="sec-1" tabindex="-1">1. Definitions of Personal Information</h2>
+      <p>1.1 "Personal information" means information about a living individual that falls under any of the following:</p>
+      <p class="policy-item">(1) Information that can identify a specific individual by a name, date of birth, email address or other description contained in it</p>
+      <p class="policy-item">(2) Information that cannot identify a specific individual by itself but can be easily matched with other information and thereby identify a specific individual</p>
+      <p class="policy-item">(3) Information that contains an individual identification code (Article 2, paragraph 2 of the APPI)</p>
+      <p>1.2 "Special care-required personal information" means personal information containing descriptions specified in Article 2, paragraph 3 of the APPI, such as a person's medical history, which require special care in handling so as not to cause unfair discrimination, prejudice or other disadvantage to the person. This includes records of injuries and illnesses and diagnoses by doctors and others.</p>
+
+      <h2 id="sec-2" tabindex="-1">2. Personal Information We Obtain</h2>
+      <p>In the Service, the Company obtains the following information, including special care-required personal information, after obtaining the consent of the individual in advance (for persons under 18, this includes the guardian; the same applies hereinafter):</p>
+      <p class="policy-item">(1) Basic information about players, such as name, date of birth, team, position, height and weight</p>
+      <p class="policy-item">(2) Information on condition, such as sleep, fatigue, physical condition, pain and training load</p>
+      <p class="policy-item">(3) Information on injuries and illnesses, diagnoses, rehabilitation and the process of return</p>
+      <p class="policy-item">(4) Information on physical activity measured by measurement devices (such as GPS)</p>
+      <p class="policy-item">(5) Match records (including appearance records and events during matches), records of individual goals, evaluations and interviews, and other information on matches and development</p>
+      <p class="policy-item">(6) Names, positions and email addresses of staff</p>
+      <p class="policy-item">(7) Information on accounts and consent, such as email addresses, login IDs, the content and date and time of consent, and the names and relationships of guardians</p>
+      <p class="policy-item">(8) Information on usage, such as access logs, IP addresses, device and browser information, and cookies</p>
+      <p>The information in (1) to (5) includes information recorded by a Contracted Club before introducing the Service.</p>
+
+      <h2 id="sec-3" tabindex="-1">3. Categories and Management of Data</h2>
+      <p>Data handled in the Service is divided into Player Data (information entered or imported about a player), Team Data (information on the operation and planning of a team that is not linked to an individual player) and Statistics and Analysis Data (information that the Company calculates for each Contracted Club based on these). The categories and content of each type of data are determined according to the agreement with each Contracted Club. The Company handles each type of data in the Service as the party responsible for its management.</p>
+
+      <h2 id="sec-4" tabindex="-1">4. Purposes of Use of Personal Information</h2>
+      <p>The Company uses personal information for the following purposes:</p>
+      <p class="policy-item">(1) To provide the Service</p>
+      <p class="policy-item">(2) For Contracted Clubs to understand players' condition, adjust the amount and intensity of training, and develop and coach players</p>
+      <p class="policy-item">(3) To create statistics and analyses used within Contracted Clubs and improve their accuracy</p>
+      <p class="policy-item">(4) To improve and maintain the Service and respond to failures</p>
+      <p class="policy-item">(5) To provide information about the Service and respond to inquiries, complaints and similar matters</p>
+      <p class="policy-item">(6) To respond to acts that violate the Terms of Use and other rules, and to give notice of changes to the Terms of Use and other rules</p>
+      <p class="policy-item">(7) To develop the Company's analysis methods and improve the Service using data from which names and similar information have been deleted or replaced with codes, and to create statistical data and use it, after consultation with Contracted Clubs, for research, reports to sports organizations and introductions of the Service (except where the individual has asked that it not be used)</p>
+      <p class="policy-item">(8) To analyze the information obtained (excluding special care-required personal information) and deliver or display advertisements for products and services of the Company or third parties, according to users' interests, on the websites, apps and other services of the Company or third parties</p>
+      <p class="policy-item">(9) For other purposes incidental to the above purposes</p>
+
+      <h2 id="sec-5" tabindex="-1">5. Restrictions on Use of Personal Information</h2>
+      <p>Except as permitted by the APPI or other laws and regulations, the Company does not handle personal information beyond the scope necessary to achieve the purposes of use without the consent of the individual. However, this does not apply in the following cases:</p>
+      <p class="policy-item">(1) Where required by laws and regulations</p>
+      <p class="policy-item">(2) Where necessary to protect a person's life, body or property and it is difficult to obtain the individual's consent</p>
+      <p class="policy-item">(3) Where especially necessary to improve public health or promote the sound development of children and it is difficult to obtain the individual's consent</p>
+      <p class="policy-item">(4) Where it is necessary to cooperate with a national agency, local government or a person entrusted by them in carrying out affairs prescribed by laws and regulations, and obtaining the individual's consent is likely to impede those affairs</p>
+
+      <h2 id="sec-6" tabindex="-1">6. Proper Acquisition of Personal Information</h2>
+      <p>6.1 The Company obtains personal information properly and does not obtain it by deception or other improper means.</p>
+      <p>6.2 Except in the cases listed in the preceding section or otherwise permitted by laws and regulations, the Company does not obtain special care-required personal information without the individual's prior consent.</p>
+      <p>6.3 Except where required by laws and regulations or where the individual has consented in advance, the Company does not provide special care-required personal information to third parties.</p>
+
+      <h2 id="sec-7" tabindex="-1">7. Security Management of Personal Information</h2>
+      <p>The Company takes organizational, human, physical and technical security measures against risks such as loss, destruction, alteration and leakage of personal information, and supervises its members who handle personal information as necessary and appropriate. Player records are stored in a database in Japan. In operating the Service, the Company also uses cloud services provided by foreign businesses, and implements security measures after understanding the systems for the protection of personal information in the countries where personal data is handled (Singapore and the United States). The Company will respond without delay to inquiries about the security measures it has taken, made to the contact point in Section 13. The Company does not set a uniform retention period for personal data; it periodically reviews the need for retention according to the purposes of use and continues retention only while there is a reasonable reason to do so. However, when the data is no longer needed, or when the individual requests its deletion, the Company responds appropriately in accordance with laws and regulations.</p>
+
+      <h2 id="sec-8" tabindex="-1">8. Provision of Personal Information to Third Parties</h2>
+      <p>8.1 Except in the cases listed in Section 5, the Company does not provide personal information to third parties without the individual's prior consent. Entrustment under Section 9 and joint use under Section 10 do not constitute provision to third parties.</p>
+      <p>8.2 Notwithstanding the preceding paragraph, except in the cases listed in Section 5, when providing personal information to a third party in a foreign country (excluding countries designated by the rules of the Personal Information Protection Commission under Article 28 of the APPI, and excluding third parties that have established systems meeting the standards designated by those rules), the Company obtains in advance the individual's consent to provision to a third party in a foreign country.</p>
+      <p>8.3 When the Company provides personal information to a third party, it creates and keeps records in accordance with Article 29 of the APPI.</p>
+
+      <h2 id="sec-9" tabindex="-1">9. Entrustment of the Handling of Personal Information</h2>
+      <p>The Company may entrust all or part of the handling of personal information to the extent necessary to achieve the purposes of use. In doing so, the Company carefully examines whether the entrusted party handles personal information properly, requires the entrusted party by contract to maintain confidentiality and security, and supervises the entrusted party as necessary and appropriate so that personal information is securely managed.</p>
+
+      <h2 id="sec-10" tabindex="-1">10. Joint Use of Personal Information</h2>
+      <p>To the extent necessary to achieve the purposes of use in Section 4, the Company jointly uses personal information as follows:</p>
+      <p class="policy-item">(1) Information jointly used: the information in Section 2 (1) to (5) and Statistics and Analysis Data (excluding private information that a player has entered as a record for themselves alone)</p>
+      <p class="policy-item">(2) Scope of joint users: the Contracted Club to which the player belongs (including any corporation specified in the usage agreement as operating the team together with that Contracted Club; also including, if the player moves to another club or advances to another school, the Contracted Club the player moves or advances to, and, if the player leaves or graduates, the Contracted Club the player belonged to)</p>
+      <p class="policy-item">(3) Purposes of use by joint users: the purposes in Section 4 (1) to (6)</p>
+      <p class="policy-item">(4) Party responsible for managing the jointly used information: the Company (address and representative as stated in Section 13)</p>
+      <p>Joint use with the Contracted Club a player moves or advances to is carried out within the scope explained to and consented to by the individual, and on the basis of the content and scope of use of the usage agreement with that Contracted Club. Joint use with the former club after a player leaves or graduates is limited to records obtained during the period of membership and is carried out within the purposes of use explained to and consented to by the individual.</p>
+
+      <h2 id="sec-11" tabindex="-1">11. Data with Names Deleted, and Statistical Data</h2>
+      <p>11.1 For the purposes in Section 4 (7), the Company creates and uses data from Player Data in which names and other descriptions that can identify a specific individual have been deleted or replaced with codes specified by the Company. The Company manages this data as personal information in accordance with the Policy and does not provide it to third parties, except where, for joint research or similar purposes, the Company has explained this individually and obtained the individual's separate consent.</p>
+      <p>11.2 The Company may create statistical data (such as numbers of people and averages) that has no correspondence with any specific individual or Contracted Club, and use it for the purposes in Section 4 (7) or publish it. Where there is a risk that an individual or team could be identified, for example because a category contains few people, the Company refrains from publishing it. If the name of a Contracted Club is to be published within statistical data, the Company obtains the consent of that Contracted Club.</p>
+      <p>11.3 If the Company creates anonymously processed information as defined in the APPI or provides it to a third party, the Company will revise the Policy in advance and publish the items contained in the anonymously processed information, the method of provision and other matters required by laws and regulations.</p>
+
+      <h2 id="sec-12" tabindex="-1">12. Procedures for Disclosure, Correction, Suspension of Use and Similar Requests Regarding Retained Personal Data</h2>
+      <p>12.1 When the Company holds retained personal data (meaning retained personal data as defined in Article 16, paragraph 4 of the APPI), the individual may request notification of the purposes of use, disclosure (including disclosure of records of provision to third parties), correction, addition, deletion, suspension of use, erasure and suspension of provision to third parties, and the Company responds appropriately in accordance with laws and regulations. However, the Company may decline to disclose all or part of the data in the following cases:</p>
+      <p class="policy-item">(1) Where disclosure is likely to harm the life, body, property or other rights and interests of the individual or a third party</p>
+      <p class="policy-item">(2) Where disclosure is likely to seriously hinder the proper conduct of the Company's business</p>
+      <p class="policy-item">(3) Where disclosure would violate laws and regulations</p>
+      <p class="policy-item">(4) Where it cannot be confirmed that the request is from the individual</p>
+      <p>12.2 Requests for deletion other than requests based on laws and regulations are handled after consultation with the Contracted Club.</p>
+      <p>12.3 For players under 18 years of age, the guardian may also make the requests in the preceding paragraphs and change or withdraw consent on the player's behalf.</p>
+
+      <h2 id="sec-13" tabindex="-1">13. Contact</h2>
+      <p>Please direct requests for disclosure and similar matters, opinions, questions, complaints and other inquiries about the handling of personal information to the contact point below.</p>
+      <p>Odonata Inc., Personal Information Inquiries</p>
+      <p>Address: 1130 Onozaki, Tsukuba, Ibaraki, Japan</p>
+      <p>Representative: Haruki Yokota, Representative Director</p>
+      <p>E-mail: <a href="mailto:odonata913@gmail.com">odonata913@gmail.com</a></p>
+
+      <h2 id="sec-14" tabindex="-1">14. Use of Cookies and Similar Technologies</h2>
+      <p>The Service uses cookies and similar technologies to keep users logged in and to remember display language settings. The Service does not use cookies for advertising or access analysis. Users who wish to disable cookies can do so by changing their web browser settings. However, disabling cookies may make some functions of the Service unavailable.</p>
+
+      <h2 id="sec-15" tabindex="-1">15. Use of Access Analysis Tools (Company Website)</h2>
+      <p>The Company Website uses "Google Analytics," provided by Google LLC, and "Microsoft Clarity," provided by Microsoft Corporation, to improve the service and understand how the website is used. These tools use cookies and similar technologies to collect information about the use of the Company Website (pages viewed, time spent, referrers, types of device and browser used, and operations on pages such as clicks and scrolling). This information does not identify individuals. Microsoft Clarity is set not to record what is entered into forms.</p>
+      <p>The collected information is managed in accordance with each company's privacy policy.</p>
+      <p>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p>Google Analytics Terms of Service: <a href="https://marketingplatform.google.com/about/analytics/terms/us/" target="_blank" rel="noopener">https://marketingplatform.google.com/about/analytics/terms/us/<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p>Microsoft Privacy Statement: <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">https://privacy.microsoft.com/privacystatement<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p>If you wish to disable data collection by Google Analytics, you can use the "Google Analytics Opt-out Browser Add-on" provided by Google (<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">https://tools.google.com/dlpage/gaoptout<span class="sr-only"> (opens in a new tab)</span></a>). You can also refuse collection by Google Analytics by disabling cookies in your browser settings.</p>
+
+      <h2 id="sec-16" tabindex="-1">16. Continuous Improvement</h2>
+      <p>The Company reviews the handling of personal information as appropriate, strives for continuous improvement, and may change the Policy as necessary. The changed Policy takes effect when it is posted on the Service or the Company Website. However, for changes that require the individual's consent under laws and regulations, the Company obtains consent again.</p>
+
+      <div class="policy-sign">
+        <p>Established on November 30, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+</main>
+
+<!-- #partial:footer -->
+<!-- 英語版 共通フッター（単一ソース：partials/footer-en.html → tools/build-partials.mjs で en/ 配下へ同期）
+     パスはすべてルート相対。プライバシーポリシーは日本語版しか無いため、その旨を明示してリンクする。 -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/odonata-logo-white.png" alt="Odonata" width="286" height="96">
+        <p>We analyse a football club&rsquo;s data — including the relationships between indicators — and turn it into decisions the coaching staff can act on.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/en/service-analysis.html">Data Analysis &amp; Advisory</a>
+        <a href="/en/service-platform.html">Data Platform</a>
+      </div>
+      <div class="foot-col">
+        <h3>About</h3>
+        <a href="/en/research.html">Evidence &amp; Research</a>
+        <a href="/en/approach.html">Our Approach</a>
+        <a href="/en/company.html">About Odonata</a>
+      </div>
+      <div class="foot-col" data-ga-location="footer">
+        <h3>Contact</h3>
+        <a href="/en/contact.html">Contact us</a>
+        <a href="/privacy.html" hreflang="ja">Privacy Policy (Japanese)</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year></span> Odonata Inc.</span>
+    </div>
+  </div>
+</footer>
+<!-- /#partial:footer -->
+
+<script src="/assets/site.js"></script>
+</body>
+</html>
