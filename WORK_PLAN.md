@@ -272,3 +272,18 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 - [x] **P56** 検査・sitemap の lastmod・push・本番確認
   - 検査（2026-10-17）：check 通過 / seo error 12（すべて以前からある「一元管理」10・「ダウンロード」2。新ルールは0）・warn 27 / a11y 違反0（作業前と同じ）
   - TOP の「ニュース」欄は news.html から引いておらず固定の3件のため、設立のお知らせは TOP に出ない（未対応・要判断）
+
+---
+
+## 1.12｜Phase 60〜65（指示書 v19：利用規約とプライバシーポリシーの掲載／改善ログ WEB-27）
+
+指示書：`20261206_ClaudeCode_指示書_利用規約とPPの掲載_v19.md`（OneDrive の 20261206_サイト掲載用_利用規約とPP フォルダ）。
+正は 2026-11-30 にモンテディオ山形へ提出した版。**本文は一字一句変えない**（見出し・目次・アンカー・リンクだけ足す）。
+要確認1〜3は初期値で実装：住所は本文どおり番地まで（company.html は変えない）／英語の社名は Odonata Inc.／英語版は参考訳で日本語版が優先。
+
+- [ ] **P60** `privacy.html`：本文を 11/30 版に差し替え（目次 sec-1〜16、title・description）
+- [ ] **P61** `terms.html`（新規）：利用規約（目次 art-1〜29、末尾の右寄せブロック、hreflang）
+- [ ] **P62** `en/privacy.html`・`en/terms.html`（新規）：参考訳の注記と日本語版へのリンク、hreflang の相互参照
+- [ ] **P63** フッター（partials・単独ページ）に「利用規約」「Terms of Use」、contact.html の同意文の確認
+- [ ] **P64** sitemap（terms・en/terms・en/privacy）、`npm run seo` の privacy.html の一時例外を外す
+- [ ] **P65** 本文の一致確認・check / seo / a11y・push・本番確認
