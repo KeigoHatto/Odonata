@@ -710,6 +710,9 @@ canvas.netbg{position:absolute;inset:0;width:100%;height:100%;display:block;poin
   border:1px solid var(--color-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,4vw,52px)}
 /* 段落間は 1em。行送り 28.8px に対して段落の行送りは 44.8px（1.56倍）になる */
 .policy p{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text);margin:1em 0 0}
+/* 全体の word-break:auto-phrase（文節で折り返す）は短いコピー向け。長い条文では行末が大きく欠けるため、
+   本文だけ通常の折り返しに戻す（break-all ではない。禁則は line-break:strict がそのまま効く） */
+.policy p:lang(ja){word-break:normal}
 .policy > p:first-child{margin-top:0}
 .policy p.policy-item{padding-left:1em}
 /* 目次から飛んだ先は固定ヘッダー（68px）の下に出す。:target で飛び先の条を色で示す */
