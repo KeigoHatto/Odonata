@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://getodonata.com/terms.html">
+<!-- hreflang は日英の双方に同じ3行を置く。x-default は主要市場である日本語版を指す（§14-4） -->
+<link rel="alternate" hreflang="ja" href="https://getodonata.com/terms.html">
+<link rel="alternate" hreflang="en" href="https://getodonata.com/en/terms.html">
+<link rel="alternate" hreflang="x-default" href="https://getodonata.com/terms.html">
+<!-- OGP / X Card：og:title は title、og:description は description、og:url は canonical と対応させる -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Odonata">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="利用規約｜株式会社Odonata">
+<meta property="og:description" content="株式会社Odonataが提供する「Odonata」の利用規約です。">
+<meta property="og:url" content="https://getodonata.com/terms.html">
+<meta property="og:image" content="https://getodonata.com/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Odonata｜サッカーのデータ分析とデータプラットフォーム">
+<meta name="twitter:card" content="summary_large_image">
+<title>利用規約｜株式会社Odonata</title>
+<!-- #partial:analytics -->
+<!-- アクセス解析（単一ソース：partials/analytics.html → tools/build-partials.mjs で全ページのヘッド内へ同期）
+     GA4 の測定IDを変更するときは、このファイルの2箇所だけを書き換えて同期を実行する（Clarity のIDは1箇所）。
+     計測タグ（GA4・Clarity）以外の外部スクリプトはここにも足さない。 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X3FK9YCZG5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X3FK9YCZG5');
+</script>
+<!-- Microsoft Clarity（公式スニペット。async で読み込む）。プロジェクトIDはこの1箇所だけで管理する。
+     ローカルでの確認作業が録画に混ざらないよう、localhost / 127.0.0.1 / file: では読み込まない（a11y検査も対象外になる）。
+     入力内容はマスクする（フォーム欄の data-clarity-mask と Clarity 側の設定の二重）。記載は privacy.html と docs/analytics.md -->
+<script>
+  (function (c, l, a, r, i, t, y) {
+    if (l.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.location.hostname)) { return; }
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'yo97743hnq');
+</script>
+<script>
+  /* 主要なクリックの計測。onclick 属性は使わず addEventListener でまとめて拾う。
+     gtag が無い環境（広告ブロッカー等）でもエラーにならないようガードする。 */
+  (function () {
+    var send = function (name, params) {
+      if (typeof gtag === 'function') { gtag('event', name, params || {}); }
+    };
+    /* 押された場所を特定する。data-ga-location → ヘッダー/フッター → セクションid → ページ名 の順 */
+    var whereFrom = function (el) {
+      var tagged = el.closest('[data-ga-location]');
+      if (tagged) { return tagged.getAttribute('data-ga-location'); }
+      if (el.closest('header.site, header')) { return 'header'; }
+      if (el.closest('footer.site, footer')) { return 'footer'; }
+      var sec = el.closest('section[id]');
+      if (sec) { return sec.id; }
+      var page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+      return page + '_page';
+    };
+    /* イベント名と送る条件の一覧は docs/analytics.md。遷移は妨げない。イベントを送るだけ */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-track], a[href]');
+      if (!a) { return; }
+      /* 明示指定：<a data-track="イベント名" data-location="位置">。ボタンが増えても HTML に属性を足すだけで済むように、
+         下の自動判定より優先する。data-location が無ければ whereFrom で補う */
+      var track = a.getAttribute('data-track');
+      if (track) { send(track, { location: a.getAttribute('data-location') || whereFrom(a) }); return; }
+      var href = a.getAttribute('href') || '';
+      /* デモ環境（外部）への直リンク。位置は data-demo の値（nav / hero / cta_bottom / footer / demo_page / contact）。
+         URLではなく属性で判定するのは、デモURLを tools/build-partials.mjs の1か所だけで管理するため */
+      if (a.hasAttribute('data-demo')) { send('click_demo', { location: a.getAttribute('data-demo') }); }
+      else if (/(^|\/)contact\.html(\?|#|$)/.test(href)) { send('click_contact', { location: whereFrom(a) }); }
+      /* ログイン（別サブドメインへの遷移）。gtag は sendBeacon を使うため遷移中でも送信される */
+      else if (/^https?:\/\/app\.getodonata\.com/.test(href)) { send('click_login', { location: whereFrom(a) }); }
+    });
+    /* お問い合わせフォームの送信完了。purpose は目的の英字ID（option の data-lead）。
+       日本語の選択肢文言をそのまま送ると日英で別の値として集計されるため、IDで送る */
+    document.addEventListener('odonata:lead', function (e) {
+      var purpose = e.detail && e.detail.purpose;
+      send('generate_lead', purpose ? { purpose: purpose } : {});
+    });
+  })();
+</script>
+<!-- /#partial:analytics -->
+<meta name="description" content="株式会社Odonataが提供する「Odonata」の利用規約です。">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#071A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://getodonata.com/"},
+    {"@type":"ListItem","position":2,"name":"利用規約","item":"https://getodonata.com/terms.html"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- #partial:icons -->
+<!-- 全ページ共通アイコンスプライト（単一ソース：partials/icons.html） -->
+<!-- ダウンロードアイコン（i-download）は改修方針により全ページで廃止 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><line x1="6.6" y1="6.6" x2="12" y2="12"/><line x1="17.4" y1="5.6" x2="12" y2="12"/><line x1="12" y1="12" x2="7" y2="18"/><line x1="12" y1="12" x2="17.6" y2="17.6"/><circle cx="6.6" cy="6.6" r="2"/><circle cx="17.4" cy="5.6" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="7" cy="18" r="2"/><circle cx="17.6" cy="17.6" r="2"/></symbol>
+  <symbol id="i-hub" viewBox="0 0 24 24"><line x1="12" y1="12" x2="5" y2="5"/><line x1="12" y1="12" x2="19" y2="6"/><line x1="12" y1="12" x2="5" y2="19"/><line x1="12" y1="12" x2="19" y2="18"/><circle cx="12" cy="12" r="2.7"/><circle cx="5" cy="5" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="18" r="1.8"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="2,13 7,13 9.2,6.5 12,17.5 14.6,11 16.6,13 22,13"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5 a2.1 2.1 0 0 1 3 3 L7.5 18.5 l-4 1 1-4 Z"/><line x1="13.7" y1="6.3" x2="17.7" y2="10.3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><polyline points="4,4 4,20 20,20"/><polyline points="7.5,15 11,10.5 14,13 19,6.5"/><circle cx="7.5" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="19" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"/><path d="M8 13.5 a5.6 5.6 0 0 1 8 0"/><path d="M5.3 10.6 a9.4 9.4 0 0 1 13.4 0"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12,8 15.3,10.4 14,14.3 10,14.3 8.7,10.4"/><line x1="12" y1="8" x2="12" y2="4.5"/><line x1="15.3" y1="10.4" x2="18.5" y2="9.2"/><line x1="14" y1="14.3" x2="16" y2="17.3"/><line x1="10" y1="14.3" x2="8" y2="17.3"/><line x1="8.7" y1="10.4" x2="5.5" y2="9.2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.1" fill="none"/><circle cx="15" cy="12" r="2.1" fill="none"/><circle cx="8" cy="17" r="2.1" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 L19 6 V11 C19 16 16 19 12 21 C8 19 5 16 5 11 V6 Z"/><polyline points="9,12 11,14 15,9.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="5,12.5 10,17 19,6.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3 H14 L18 7 V21 H6.5 Z"/><polyline points="14,3 14,7 18,7"/><line x1="9.2" y1="12" x2="15.3" y2="12"/><line x1="9.2" y1="16" x2="13.5" y2="16"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.7 19 a5.3 5.3 0 0 1 10.6 0"/><circle cx="17.2" cy="9" r="2.3"/><path d="M16 19 a4.4 4.4 0 0 1 5.6 -3.8"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><polyline points="4,8 16,8"/><polyline points="13,5 16,8 13,11"/><polyline points="20,16 8,16"/><polyline points="11,13 8,16 11,19"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5 C10 4.8 7 4.5 4 5.5 V18.5 C7 17.5 10 17.8 12 19.5"/><path d="M12 6.5 C14 4.8 17 4.5 20 5.5 V18.5 C17 17.5 14 17.8 12 19.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 L21 19 H3 Z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3 L13.6 9.4 L20 11 L13.6 12.6 L12 19 L10.4 12.6 L4 11 L10.4 9.4 Z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18 a8 8 0 0 1 16 0"/><line x1="12" y1="18" x2="15.5" y2="11.5"/><circle cx="12" cy="18" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12 C5 7 9 4.8 12 4.8 C15 4.8 19 7 21.5 12 C19 17 15 19.2 12 19.2 C9 19.2 5 17 2.5 12 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 3.5 h4"/><path d="M10.8 3.5 V9 L5.5 18.5 a1.6 1.6 0 0 0 1.4 2.4 h10.2 a1.6 1.6 0 0 0 1.4 -2.4 L13.2 9 V3.5"/><line x1="8.2" y1="14" x2="15.8" y2="14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><polyline points="4.5,7.5 12,13 19.5,7.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11 V6.5 a1.5 1.5 0 0 1 3 0 V10 M10 10 V5 a1.5 1.5 0 0 1 3 0 V10 M13 10 V6 a1.5 1.5 0 0 1 3 0 V11 M16 11 a1.5 1.5 0 0 1 3 1 c0 3-1 5-2.5 6.5 A6.5 6.5 0 0 1 12 21 c-2.6 0-4.3-1-5.4-2.8 L4.2 14 a1.4 1.4 0 0 1 2.3-1.5 L7.5 14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 L12 4 L20 11"/><path d="M6 9.8 V20 H18 V9.8"/><line x1="10.2" y1="20" x2="10.2" y2="15"/><line x1="13.8" y1="20" x2="13.8" y2="15"/><line x1="10.2" y1="15" x2="13.8" y2="15"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><line x1="4" y1="9.2" x2="20" y2="9.2"/><line x1="8" y1="3" x2="8" y2="6"/><line x1="16" y1="3" x2="16" y2="6"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="13.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><rect x="9" y="2.6" width="6" height="3.6" rx="1.2"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="15" x2="13.5" y2="15"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><line x1="3" y1="9" x2="3" y2="15"/><line x1="6" y1="7" x2="6" y2="17"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="18" y1="7" x2="18" y2="17"/><line x1="21" y1="9" x2="21" y2="15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><polygon points="10.2,8.4 16,12 10.2,15.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.4 10.5 V7.6 a3.6 3.6 0 0 1 7.2 0 V10.5"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <!-- 意味が一目で分かるピクトグラム（Phase 4 の方針に沿って追加） -->
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21 C12 21 5.5 14.6 5.5 10 a6.5 6.5 0 0 1 13 0 C18.5 14.6 12 21 12 21 Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-cone" viewBox="0 0 24 24"><path d="M12 3.5 L18 18 H6 Z"/><line x1="4" y1="20.5" x2="20" y2="20.5"/><line x1="9.4" y1="11" x2="14.6" y2="11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"/><line x1="12" y1="8.4" x2="12" y2="15.6"/><line x1="8.4" y1="12" x2="15.6" y2="12"/></symbol>
+  <symbol id="i-growth" viewBox="0 0 24 24"><circle cx="6.4" cy="17.6" r="2.4"/><polyline points="10,15 14,11 16.5,13.5 21,7"/><polyline points="21,11.5 21,7 16.5,7"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="1.6" transform="rotate(-12 12 12)"/><line x1="7.4" y1="9.6" x2="8.2" y2="12.2"/><line x1="11.2" y1="8.8" x2="12" y2="11.4"/><line x1="15" y1="8" x2="15.8" y2="10.6"/></symbol>
+  <symbol id="i-height" viewBox="0 0 24 24"><line x1="4.5" y1="3.5" x2="4.5" y2="20.5"/><polyline points="2.4,5.6 4.5,3.5 6.6,5.6"/><polyline points="2.4,18.4 4.5,20.5 6.6,18.4"/><circle cx="14.6" cy="6.4" r="2.4"/><path d="M14.6 9.4 v6 M11.6 20.5 l3 -5.1 3 5.1 M11.4 12 h6.4"/></symbol>
+  <symbol id="i-versus" viewBox="0 0 24 24"><circle cx="6.6" cy="7.4" r="2.6"/><path d="M2.6 19 a4 4 0 0 1 8 0"/><circle cx="17.4" cy="7.4" r="2.6"/><path d="M13.4 19 a4 4 0 0 1 8 0"/><line x1="12" y1="3.5" x2="12" y2="20.5" stroke-dasharray="2.4 2.6"/></symbol>
+  <symbol id="i-mind" viewBox="0 0 24 24"><path d="M15.4 20.4 V17.6 a6.6 6.6 0 1 0 -8.2 -6.4 c0 1.6 .6 2.6 1.4 3.6 .6 .8 .8 1.2 .8 2.2 v3.4"/><path d="M12 13.6 c-1.4 -1.2 -2.4 -2 -2.4 -3.1 a1.5 1.5 0 0 1 2.4 -1.1 a1.5 1.5 0 0 1 2.4 1.1 c0 1.1 -1 1.9 -2.4 3.1 z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke-dasharray="3 3"/><line x1="12" y1="8.2" x2="12" y2="15.8"/><line x1="8.2" y1="12" x2="15.8" y2="12"/></symbol>
+  <!-- 図解用の矢印：塗りつぶし三角（線の矢印 i-arrow とは用途を分ける） -->
+  <symbol id="i-arrow-solid" viewBox="0 0 24 24"><line x1="3" y1="12" x2="15" y2="12" stroke-width="2"/><path d="M14 6.5 L21 12 L14 17.5 z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3.2 L21 7.6 L12 12 L3 7.6 Z"/><polyline points="3,12 12,16.4 21,12"/><polyline points="3,16.4 12,20.8 21,16.4"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.8" y="4.2" width="18.4" height="12.6" rx="2.2"/><line x1="8.4" y1="20.4" x2="15.6" y2="20.4"/><line x1="12" y1="16.8" x2="12" y2="20.4"/><polyline points="6.6,12.6 9.4,9.4 11.8,11.6 15,7.6"/></symbol>
+</defs>
+</svg>
+<!-- /#partial:icons -->
+
+<!-- ═══════════ HEADER ═══════════ -->
+<!-- #partial:header -->
+<!-- 全ページ共通ヘッダー（単一ソース：partials/header.html → tools/build-partials.mjs で全ページへ同期） -->
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="nav-logo" href="index.html" aria-label="Odonata ホーム"><img src="assets/odonata-logo.png" alt="Odonata" width="286" height="96"></a>
+    <nav class="nav-links" id="navLinks" aria-label="グローバルナビゲーション">
+      <div class="nav-item">
+        <button type="button" class="nav-item-btn" aria-expanded="false" aria-controls="navServices">サービス <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="sub-menu" id="navServices">
+          <a href="service-analysis.html">データ分析・伴走支援</a>
+          <a href="service-platform.html">データプラットフォーム</a>
+        </div>
+      </div>
+      <a href="research.html">実績・研究</a>
+      <a href="approach.html">複雑系アプローチとは</a>
+      <a href="pricing.html">料金</a>
+      <a href="company.html">会社情報</a>
+      <a href="news.html">ニュース</a>
+      <span class="nav-actions" data-ga-location="header">
+        <!-- 言語切替。ページごとに遷移先が違うため、下のプレースホルダを
+             build-partials.mjs がページ単位で差し替える。英語版が無いページは空になる。 -->
+        <span class="nav-lang"></span>
+        <a class="nav-login" href="https://app.getodonata.com/login">ログイン</a>
+        <a class="nav-cta" href="https://odonata-demo.onrender.com/login" target="_blank" rel="noopener" data-demo="nav">デモを見る<span class="sr-only">（新しいタブで開きます）</span></a>
+        <a class="nav-cta2" href="contact.html">資料請求・お問い合わせ</a>
+      </span>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<!-- /#partial:header -->
+
+<main id="main">
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <div class="wrap">
+    <ol>
+        <li><a href="index.html">ホーム</a></li>
+        <li><span aria-current="page">利用規約</span></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<div class="phero" style="padding:56px 0 60px">
+  <div class="wrap">
+    <h1 style="font-size:clamp(24px,3.6vw,36px)">Odonata 利用規約</h1>
+    <p class="lead policy-date">制定日：2026年11月30日</p>
+  </div>
+</div>
+
+<section style="padding-top:56px">
+  <div class="wrap">
+    <div class="policy">
+      <p>本Odonata利用規約（以下「本規約」といいます。）には、株式会社Odonata（以下「当社」といいます。）の提供する「Odonata」のご利用にあたり、ユーザーの皆様に遵守していただかなければならない事項及び当社とユーザーの皆様との間の権利義務関係が定められております。本サービスをご利用になる方は、本規約に同意する前に、必ず全文をお読みくださいますようお願いいたします。</p>
+      <nav class="policy-toc policy-toc-cols" aria-labelledby="policy-toc-title">
+        <h2 id="policy-toc-title">目次</h2>
+        <ul>
+          <li><a href="#art-1">第1条（適用）</a></li>
+          <li><a href="#art-2">第2条（定義）</a></li>
+          <li><a href="#art-3">第3条（登録）</a></li>
+          <li><a href="#art-4">第4条（本サービスの利用期間）</a></li>
+          <li><a href="#art-5">第5条（利用料金及び支払方法）</a></li>
+          <li><a href="#art-6">第6条（アカウント情報の管理）</a></li>
+          <li><a href="#art-7">第7条（再委託）</a></li>
+          <li><a href="#art-8">第8条（データの区分）</a></li>
+          <li><a href="#art-9">第9条（ユーザー入力データの取扱い）</a></li>
+          <li><a href="#art-10">第10条（移籍・進学時の引き継ぎ）</a></li>
+          <li><a href="#art-11">第11条（権利帰属）</a></li>
+          <li><a href="#art-12">第12条（禁止行為）</a></li>
+          <li><a href="#art-13">第13条（本サービスの停止等）</a></li>
+          <li><a href="#art-14">第14条（設備の負担等）</a></li>
+          <li><a href="#art-15">第15条（登録取消等）</a></li>
+          <li><a href="#art-16">第16条（医療行為ではないこと）</a></li>
+          <li><a href="#art-17">第17条（保証の否認及び免責）</a></li>
+          <li><a href="#art-18">第18条（ユーザーの賠償等の責任）</a></li>
+          <li><a href="#art-19">第19条（秘密保持）</a></li>
+          <li><a href="#art-20">第20条（個人情報の取扱い）</a></li>
+          <li><a href="#art-21">第21条（事例の公開）</a></li>
+          <li><a href="#art-22">第22条（有効期間）</a></li>
+          <li><a href="#art-23">第23条（本規約等の変更）</a></li>
+          <li><a href="#art-24">第24条（連絡／通知）</a></li>
+          <li><a href="#art-25">第25条（本規約の譲渡等）</a></li>
+          <li><a href="#art-26">第26条（分離可能性）</a></li>
+          <li><a href="#art-27">第27条（存続規定）</a></li>
+          <li><a href="#art-28">第28条（準拠法及び管轄裁判所）</a></li>
+          <li><a href="#art-29">第29条（協議解決）</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="art-1" tabindex="-1">第1条（適用）</h2>
+      <p>1　本規約は、本サービス（第2条で定義します。）の利用に関する当社と登録ユーザー（第2条で定義します。）との間の権利義務関係を定めることを目的とし、登録ユーザーと当社との間の本サービスの利用に関わる一切の関係に適用されます。</p>
+      <p>2　当社が当社ウェブサイト上で随時掲載する本サービスに関するルール、諸規定等は、本規約を補足するものとして本規約の一部を構成します。ただし、本規約と矛盾する場合は本規約が優先し、登録ユーザーに不利益となる内容は第23条の手続によらなければ効力を有しません。</p>
+      <p>3　本サービスの利用に関して当社と契約クラブとの間で利用契約その他の契約を別途締結している場合で、本規約の条項と当該契約の条項が異なる場合には、当該契約の条項が優先して効力を有するものとします。ただし、当該契約により、本規約及びプライバシーポリシーが選手及び保護者に認める権利を制限することはできないものとします。</p>
+
+      <h2 id="art-2" tabindex="-1">第2条（定義）</h2>
+      <p>本規約において使用する以下の用語は、各々以下に定める意味を有するものとします。</p>
+      <p class="policy-item">(1)　「アカウント情報」とは、本サービスにかかるユーザーID及びパスワードを意味します。</p>
+      <p class="policy-item">(2)　「知的財産権」とは、著作権、特許権、実用新案権、商標権、意匠権その他の知的財産権（それらの権利を取得し、又はそれらの権利につき登録等を出願する権利を含みます。）を意味します。</p>
+      <p class="policy-item">(3)　「当社ウェブサイト」とは、そのドメインが「getodonata.com」である当社が運営するウェブサイト（理由の如何を問わず当社のウェブサイトのドメイン又は内容が変更された場合は、当該変更後のウェブサイトを含みます。）を意味します。</p>
+      <p class="policy-item">(4)　「アカウントオーナー」とは、本サービスの利用を希望するクラブを代表して当社と利用契約を締結する法人又は個人（人格のない社団の代表者を含みます。）を意味します。</p>
+      <p class="policy-item">(5)　「登録情報」とは、本サービスの登録に際して必要となる当社が別途定める情報を意味します。</p>
+      <p class="policy-item">(6)　「契約クラブ」とは、アカウントオーナーを通じて当社と利用契約を締結した、スポーツのチームを運営する法人又は団体（株式会社、社団法人、学校、権利能力なき社団その他の法人又は団体を含みます。）を意味します。</p>
+      <p class="policy-item">(7)　「スタッフ」とは、契約クラブにおいて、本サービスの登録ユーザーの追加、削除若しくは権限設定、選手の情報の編集その他の管理に関する権限を有する者、及び契約クラブが本サービスの利用を許可した指導者、メディカルスタッフその他の関係者を意味します。</p>
+      <p class="policy-item">(8)　「選手」とは、契約クラブに所属する選手を意味します。</p>
+      <p class="policy-item">(9)　「保護者」とは、18歳未満の選手の親権者その他の法定代理人を意味します。</p>
+      <p class="policy-item">(10)　「登録ユーザー」とは、本サービスの利用者としての登録がなされた選手及びスタッフの総称を意味します。</p>
+      <p class="policy-item">(11)　「本サービス」とは、当社が提供する「Odonata」という名称のサービス（理由の如何を問わずサービスの名称又は内容が変更された場合は、当該変更後のサービスを含みます。）を意味します。</p>
+      <p class="policy-item">(12)　「利用契約」とは、本規約の諸規定に従って契約クラブと当社との間に成立する本サービスの利用にかかる契約（当社と契約クラブとの間で別途締結する覚書その他の合意を含みます。）を意味します。</p>
+      <p class="policy-item">(13)　「利用料金」とは、本サービス利用の対価として、利用契約において定める料金を意味します。</p>
+      <p class="policy-item">(14)　「ユーザー入力データ」とは、登録ユーザーが本サービスに入力、投稿その他送信を行った数値、文章、画像、動画その他のデータ及び外部データを意味します。</p>
+      <p class="policy-item">(15)　「選手データ」、「チームデータ」及び「統計・分析データ」とは、第8条に定めるものを意味します。</p>
+      <p class="policy-item">(16)　「外部サービス」とは、計測機器その他の他の事業者が提供しているサービスで、本サービスと連携するものを意味します。</p>
+      <p class="policy-item">(17)　「外部事業者」とは、外部サービスのサービス提供者を意味します。</p>
+      <p class="policy-item">(18)　「外部利用規約」とは、契約クラブ又は登録ユーザーと外部事業者との権利関係を定める規約を意味します。</p>
+      <p class="policy-item">(19)　「外部データ」とは、外部サービスにおいて取得され、本サービスに取り込まれたデータを意味します。</p>
+      <p class="policy-item">(20)　「プライバシーポリシー」とは、当社が別途定める「<a href="privacy.html">Odonata プライバシーポリシー</a>」を意味します。</p>
+
+      <h2 id="art-3" tabindex="-1">第3条（登録）</h2>
+      <p>1　アカウントオーナーは、本規約を遵守することに同意し、かつ登録情報を当社の定める方法で当社に提供することにより、当社に対し、本サービスの利用の登録を申請することができます。</p>
+      <p>2　アカウントオーナーは、当社に対し、当該クラブを代表して本サービスの登録を申請するために必要な権限を有していることを表明し、保証するものとします。</p>
+      <p>3　選手及びスタッフは、契約クラブからの招待に基づき、本規約に同意のうえ、当社の定める方法により登録するものとします。選手の登録は、契約クラブを通じて、当社所定の方法（書面、電磁的方法その他当社が定める方法をいいます。）により、本サービスにおける選手データ等の取扱いについて選手の同意を得ていることを前提とし、18歳未満の選手については、選手及び保護者の同意を得たうえで登録するものとします。</p>
+      <p>4　当社は、登録を申請した者が、以下の各号のいずれかの事由に該当する場合は、登録を拒否することがあります。</p>
+      <p class="policy-item">(1)　本規約に違反するおそれがあると当社が判断した場合</p>
+      <p class="policy-item">(2)　登録情報の全部又は一部につき虚偽、誤記又は記載漏れがあった場合</p>
+      <p class="policy-item">(3)　過去に本サービスの利用の登録を取り消された者である場合</p>
+      <p class="policy-item">(4)　未成年者、成年被後見人、被保佐人又は被補助人のいずれかであり、法定代理人、後見人、保佐人又は補助人の同意等を得ていなかった場合</p>
+      <p class="policy-item">(5)　反社会的勢力等（暴力団、暴力団員、右翼団体、反社会的勢力、その他これに準ずる者を意味します。以下同じ。）である、又は資金提供その他を通じて反社会的勢力等の維持、運営若しくは経営に協力若しくは関与する等反社会的勢力等との何らかの交流若しくは関与を行っていると当社が判断した場合</p>
+      <p class="policy-item">(6)　その他、当社が登録を適当でないと判断した場合</p>
+      <p>5　当社は、前項その他当社の基準に従って登録の可否を判断し、当社が登録を認める場合にはその旨を通知します。アカウントオーナーについては、かかる通知により利用契約が成立します。</p>
+      <p>6　登録ユーザー及びアカウントオーナーは、登録情報に変更があった場合は、遅滞なく、当社の定める方法により、当該変更事項を当社に通知するものとします。</p>
+
+      <h2 id="art-4" tabindex="-1">第4条（本サービスの利用期間）</h2>
+      <p>登録ユーザーは、利用契約の有効期間中、本規約に従って、当社の定める方法により本サービスを利用することができます。利用契約の期間及び更新については、利用契約において定めます。</p>
+
+      <h2 id="art-5" tabindex="-1">第5条（利用料金及び支払方法）</h2>
+      <p>1　アカウントオーナーは、本サービス利用の対価として、利用契約に定める利用料金を当社に支払うものとします。利用料金の額、支払方法及び支払期日その他の条件は、利用契約において定めます。</p>
+      <p>2　選手、保護者及びスタッフは、本サービスを無償で利用することができます。本サービスの利用に必要な通信費等は、各自の負担とします。</p>
+
+      <h2 id="art-6" tabindex="-1">第6条（アカウント情報の管理）</h2>
+      <p>1　登録ユーザーは、自己の責任において、アカウント情報を管理及び保管するものとし、これを第三者に利用させたり、貸与、譲渡、名義変更、売買等をしてはならないものとします。</p>
+      <p>2　アカウント情報の管理不十分、使用上の過誤、第三者の使用等により登録ユーザーに生じた損害について、当社は、当社の故意又は重大な過失による場合を除き、責任を負いません。</p>
+      <p>3　登録ユーザーは、アカウント情報が盗まれ、又は第三者に使用されていることが判明した場合には、直ちにその旨を当社に通知するとともに、当社からの指示に従うものとします。</p>
+
+      <h2 id="art-7" tabindex="-1">第7条（再委託）</h2>
+      <p>当社は、自己の裁量に基づき、本サービスの一部を第三者に再委託することができるものとします。この場合、当社は、再委託先との契約により秘密の保持と安全管理を求め、再委託先を適切に監督します。</p>
+
+      <h2 id="art-8" tabindex="-1">第8条（データの区分）</h2>
+      <p>1　本サービスで取り扱うデータは、次の3つに分かれます。</p>
+      <p class="policy-item">(1)　選手データ：選手について本サービスに入力され、又は外部サービスから取り込まれた情報（コンディション、けが、計測値、試合の記録、個別の目標・評価など）</p>
+      <p class="policy-item">(2)　チームデータ：選手個人に紐づかない、チームの運営・計画に関する情報（スケジュール、練習メニューなど）</p>
+      <p class="policy-item">(3)　統計・分析データ：選手データ及びチームデータをもとに、当社が契約クラブごとに算出する情報（チームの平均値やばらつき、チーム全体の傾向、指標どうしの関係の分析など）</p>
+      <p>2　前項の各データに含まれる具体的な項目は、当社と契約クラブとの間で別途協議のうえ定めるものとします。</p>
+
+      <h2 id="art-9" tabindex="-1">第9条（ユーザー入力データの取扱い）</h2>
+      <p>1　ユーザー入力データのうち選手データの管理権は、選手本人に帰属します。当社は、本サービスで取り扱うデータの管理責任者として、ユーザー入力データを、本規約及びプライバシーポリシーに従って取り扱います。</p>
+      <p>2　選手データ及び統計・分析データは、選手が所属する契約クラブのスタッフのうち、契約クラブが権限を与えた者が担当業務上必要な範囲で閲覧し、利用することができます。選手が契約クラブを退団又は卒団した後も、在籍中の選手データは、当該契約クラブの育成・指導の記録として閲覧し、利用することができます。ただし、選手が自分だけの記録として入力した非公開の情報は、契約クラブによる閲覧又は契約クラブへの提供・引き継ぎの対象に含めません。</p>
+      <p>3　チームデータは、契約クラブに帰属し、当社は、当該契約クラブへの本サービスの提供及び改善の目的にのみ、チームデータを利用します。統計・分析データは、契約クラブが自らの活動のために利用でき、本規約に基づく契約の終了後も、当社が提供した統計・分析データを引き続き利用できます。当社は、統計・分析データを、特定の個人及び契約クラブを識別できない形にしたうえで、分析手法の開発及び本サービスの改善に利用します。</p>
+      <p>4　登録ユーザーは、チームデータ及び統計・分析データを、所属する契約クラブの活動のためにのみ利用するものとし、契約クラブの許可なく外部に開示してはならないものとします。</p>
+      <p>5　登録ユーザーは、外部データが本サービスに連携された場合、当該外部データは本サービスにおけるデータとして取り扱われることに同意するものとします。この場合、外部サービスの停止等のいかんにかかわらず、当社は法令及び外部利用規約に反しない範囲で当該データを保有することができるものとします。</p>
+
+      <h2 id="art-10" tabindex="-1">第10条（移籍・進学時の引き継ぎ）</h2>
+      <p>1　選手が、本サービスを利用している他の契約クラブに移籍し、又は進学した場合、当該選手の選手データは、選手（18歳未満の場合は保護者も）に説明して同意を得た範囲内で、移籍先又は進学先の契約クラブとの利用契約の内容及び利用範囲に基づき、当該契約クラブに引き継がれるものとします。</p>
+      <p>2　チームデータ及び統計・分析データは、引き継がれません。</p>
+      <p>3　引き継ぐデータの範囲及び方法は、当社と契約クラブとの協議により定めます。</p>
+      <p>4　移籍先又は進学先が本サービスを利用していない場合、当社は、選手（18歳未満の場合は保護者も）の求めに応じて、当該選手の選手データを本人に提供します。</p>
+
+      <h2 id="art-11" tabindex="-1">第11条（権利帰属）</h2>
+      <p>1　当社ウェブサイト及び本サービスに関する所有権及び知的財産権は、全て当社又は当社にライセンスを許諾している者に帰属しており、本規約に定める登録に基づく本サービスの利用許諾は、本規約において明示されているものを除き、当社ウェブサイト又は本サービスに関する当社又は当社にライセンスを許諾している者の知的財産権の譲渡又は使用許諾を意味するものではありません。登録ユーザーは、いかなる理由によっても当社又は当社にライセンスを許諾している者の知的財産権を侵害するおそれのある行為（逆アセンブル、逆コンパイル、リバースエンジニアリングを含みますが、これに限定されません。）をしないものとします。</p>
+      <p>2　当社は、ユーザー入力データを、本サービスの改善及び新たなサービスの研究・開発のために、無償で利用することができるものとします。この場合において、ユーザー入力データに個人情報が含まれるときは、当社は、氏名その他の特定の個人を識別できる記述を削除し、又は当社が定める符号に置き換えたうえで利用し、当該データを個人情報として管理します。</p>
+      <p>3　当社は、ユーザー入力データから、特定の個人及び契約クラブとの対応関係を持たない統計情報を作成し、契約クラブとの協議のうえ、研究、競技団体への報告及び本サービスの紹介のために利用し、又は公表することができるものとします。統計情報の中で契約クラブの名称を公表する場合は、当該契約クラブの同意を得ます。</p>
+      <p>4　前2項にかかわらず、選手（18歳未満の場合は保護者も）から、選手データを前2項の目的に利用しないよう申出があった場合は、当社は、当該選手の選手データを前2項の目的に利用しません。</p>
+      <p>5　当社は、大学・研究機関、企業等との共同研究等のために、統計情報ではなく選手ごとの記録（氏名等を削除したもの）の提供が必要となる場合は、あらかじめ契約クラブと協議し、選手（18歳未満の場合は保護者も）から別途同意を得たうえで提供します。</p>
+
+      <h2 id="art-12" tabindex="-1">第12条（禁止行為）</h2>
+      <p>1　登録ユーザーは、本サービスの利用にあたり、以下の各号のいずれかに該当する行為をしてはなりません。</p>
+      <p class="policy-item">(1)　当社、他の登録ユーザー、外部事業者その他の第三者の知的財産権、肖像権、プライバシーの権利、名誉、その他の権利又は利益を侵害する行為（かかる侵害を直接又は間接に惹起する行為を含みます。）</p>
+      <p class="policy-item">(2)　他の選手の選手データを、本サービスの外に複製し、撮影して共有し、又はSNS等に掲載する行為</p>
+      <p class="policy-item">(3)　チームデータ又は統計・分析データを、契約クラブの許可なく外部に開示する行為</p>
+      <p class="policy-item">(4)　事実と異なる情報を入力する行為</p>
+      <p class="policy-item">(5)　犯罪行為に関連する行為又は公序良俗に反する行為</p>
+      <p class="policy-item">(6)　法令又は当社若しくは登録ユーザーが所属する契約クラブ若しくは競技団体の規則に違反する行為</p>
+      <p class="policy-item">(7)　コンピューター・ウィルスその他の有害なコンピューター・プログラムを含む情報を送信する行為</p>
+      <p class="policy-item">(8)　本サービスの複製、改造、解析、結合その他これらに類似する行為</p>
+      <p class="policy-item">(9)　本サービスを、所属する契約クラブの活動以外の目的で使用する行為（本規約又はプライバシーポリシーが認める場合を除きます。）</p>
+      <p class="policy-item">(10)　当社による本サービスの運営を妨害するおそれのある行為</p>
+      <p class="policy-item">(11)　その他、当社が不適切と判断する行為</p>
+      <p>2　当社は、登録ユーザーによる情報の送信行為が前項各号のいずれかに該当し、又は該当するおそれがあると当社が判断した場合には、登録ユーザーに事前に通知することなく、当該情報の全部又は一部を削除することができるものとします。</p>
+
+      <h2 id="art-13" tabindex="-1">第13条（本サービスの停止等）</h2>
+      <p>1　当社は、以下のいずれかに該当する場合には、登録ユーザーに事前に通知することなく、本サービスの利用の全部又は一部を停止又は中断することができるものとします。</p>
+      <p class="policy-item">(1)　本サービスに係るコンピューター・システムの点検又は保守作業を定期的又は緊急に行う場合</p>
+      <p class="policy-item">(2)　コンピューター、通信回線等が事故により停止した場合</p>
+      <p class="policy-item">(3)　火災、停電、天災地変などの不可抗力により本サービスの運営ができなくなった場合</p>
+      <p class="policy-item">(4)　外部サービスに、トラブル、サービス提供の中断又は停止、本サービスとの連携の停止、仕様変更等が生じた場合</p>
+      <p class="policy-item">(5)　その他、やむを得ない事由により当社が停止又は中断を必要と判断した場合</p>
+      <p>2　当社は、本サービスの機能の全部又は一部を変更することができるものとします。登録ユーザーに影響のある変更は、当社の定める方法により通知します。</p>
+      <p>3　当社は、本サービスの提供を終了することができます。この場合、当社は、登録ユーザーに事前に通知し、契約クラブの求めに応じて、その契約クラブの選手データ、チームデータ及び統計・分析データを提供します。</p>
+      <p>4　当社は、本条に基づき当社が行った措置に基づき登録ユーザーに生じた損害について、当社の故意又は重大な過失による場合を除き、一切の責任を負いません。</p>
+
+      <h2 id="art-14" tabindex="-1">第14条（設備の負担等）</h2>
+      <p>1　本サービスの提供を受けるために必要な、コンピューター、スマートフォン、ソフトウェアその他の機器、通信回線その他の通信環境等の準備及び維持は、登録ユーザーの費用と責任において行うものとします。</p>
+      <p>2　登録ユーザーは、自己の本サービスの利用環境に応じて、コンピューター・ウィルスの感染の防止、不正アクセス及び情報漏洩の防止等のセキュリティ対策を自らの費用と責任において講じるものとします。</p>
+
+      <h2 id="art-15" tabindex="-1">第15条（登録取消等）</h2>
+      <p>1　当社は、登録ユーザー又はアカウントオーナーが、以下の各号のいずれかの事由に該当する場合は、事前に通知又は催告することなく、本サービスの利用を一時的に停止し、又は登録を取り消すことができます。登録ユーザーの利用を停止し、又は登録を取り消す場合は、アカウントオーナーにも通知します。</p>
+      <p class="policy-item">(1)　本規約のいずれかの条項に違反した場合</p>
+      <p class="policy-item">(2)　登録情報に虚偽の事実があることが判明した場合</p>
+      <p class="policy-item">(3)　当社、他の登録ユーザー、外部事業者その他の第三者に損害を生じさせるおそれのある目的又は方法で本サービスを利用した、又は利用しようとした場合</p>
+      <p class="policy-item">(4)　手段の如何を問わず、本サービスの運営を妨害した場合</p>
+      <p class="policy-item">(5)　アカウントオーナーについて、支払停止若しくは支払不能となり、又は破産手続開始、民事再生手続開始その他これらに類する手続の開始の申立てがあった場合</p>
+      <p class="policy-item">(6)　第3条第4項各号に該当する場合</p>
+      <p class="policy-item">(7)　その他、当社が登録の継続を適当でないと判断した場合</p>
+      <p>2　登録ユーザーは、当社所定の方法により、いつでも退会することができます。18歳未満の選手の退会は、保護者も申し出ることができます。</p>
+      <p>3　当社は、契約クラブでの在籍が終了した選手の登録を、当社所定の期間の経過後に取り消すことがあります。登録の取消し後も、当社が保有する選手データについて、第10条の引き継ぎの相談及びプライバシーポリシーに定める開示等の請求を受け付けます。</p>
+
+      <h2 id="art-16" tabindex="-1">第16条（医療行為ではないこと）</h2>
+      <p>1　本サービスは、選手のコンディション管理と育成を支援するものであり、病気やけがの診断又は治療を目的とするものではありません。</p>
+      <p>2　体調不良やけがの疑いがあるときは、本サービスの表示にかかわらず、医師又は契約クラブのメディカルスタッフに相談してください。</p>
+
+      <h2 id="art-17" tabindex="-1">第17条（保証の否認及び免責）</h2>
+      <p>1　当社は、本サービスが提供する機能に伴うけがの予防、コンディションの改善、チームの成績の向上等並びに本サービスに掲載されている情報の正確性及び完全性等につき、如何なる保証も行うものではありません。本サービスは、現状有姿（その時点で提供している状態）で提供するものであり、当社は本サービスについて、特定の目的への適合性、商業的有用性、完全性、継続性等を含め、一切保証をいたしません。</p>
+      <p>2　本サービスは、外部サービスと連携することがありますが、かかる連携を保証するものではなく、本サービスにおいて外部サービスと連携できなかった場合でも、当社は一切の責任を負いません。</p>
+      <p>3　本サービスが外部サービスと連携している場合において、契約クラブ及び登録ユーザーは外部利用規約（計測機器の事業者の利用規約など）を自己の費用と責任で遵守するものとし、外部事業者との間で紛争等が生じた場合でも、当社は当該紛争等について一切の責任を負いません。</p>
+      <p>4　本サービス又は当社ウェブサイトに関連して登録ユーザーと他の登録ユーザー、外部事業者その他の第三者との間において生じた取引、連絡、紛争等については、登録ユーザーの責任において処理及び解決するものとし、当社はかかる事項について一切責任を負いません。</p>
+      <p>5　当社は、当社による本サービスの提供の中断、停止、終了、利用不能又は変更、登録ユーザーの情報の削除又は消失、登録ユーザーの登録の取消、本サービスの利用によるデータの消失又は機器の故障若しくは損傷、その他本サービスに関連して登録ユーザーが被った損害につき、当社の故意又は重大な過失による場合を除き、賠償する責任を負わないものとします。</p>
+      <p>6　当社ウェブサイトから他のウェブサイトへのリンク又は他のウェブサイトから当社ウェブサイトへのリンクが提供されている場合でも、当社は、当社ウェブサイト以外のウェブサイト及びそこから得られる情報に関して如何なる理由に基づいても一切の責任を負わないものとします。</p>
+      <p>7　本規約の他の定めにかかわらず、当社の責めに帰すべき事由により登録ユーザーに損害が生じた場合、当社は法令に従い損害賠償責任を負います。ただし、当社、その代表者又はその使用する者の故意又は重大な過失による場合を除き、当社の賠償責任は、損害の事由が生じた時点から遡って過去1年間に当社が当該登録ユーザーの所属する契約クラブから現実に受領した本サービスの利用料金の総額を上限とします。当該総額が0円の場合は、この上限を適用しません。</p>
+      <p>8　個人情報の漏えい等が生じた場合、当社は、損害賠償とは別に、法令及びプライバシーポリシーに従い、必要な報告、通知及び措置を行います。</p>
+
+      <h2 id="art-18" tabindex="-1">第18条（ユーザーの賠償等の責任）</h2>
+      <p>1　登録ユーザーは、本規約に違反することにより、又は本サービスの利用に関連して、故意又は過失により当社に損害を与えた場合、当社に対しその損害を賠償しなければなりません。</p>
+      <p>2　登録ユーザーが、本サービスに関連して他の登録ユーザー、外部事業者その他の第三者からクレームを受け又はそれらの者との間で紛争を生じた場合には、直ちにその内容を当社に通知するとともに、登録ユーザーの費用と責任において当該クレーム又は紛争を処理し、当社からの要請に基づき、その経過及び結果を当社に報告するものとします。</p>
+      <p>3　登録ユーザーの責めに帰すべき事由による本サービスの利用に関連して、当社が、他の登録ユーザー、外部事業者その他の第三者から権利侵害その他の理由により請求を受けた場合は、登録ユーザーは当該請求に基づき当社が当該第三者に支払を余儀なくされた金額を賠償しなければなりません。</p>
+
+      <h2 id="art-19" tabindex="-1">第19条（秘密保持）</h2>
+      <p>1　本規約において「秘密情報」とは、利用契約又は本サービスに関連して、登録ユーザーが当社より提供若しくは開示され、又は知り得た情報のうち、当社が秘密である旨を示したもの、及び本サービスの仕様、分析手法、料金その他当社が公開していない情報を意味します。ただし、公知の情報、登録ユーザーが既に知得していた情報、正当な権限を有する第三者から秘密保持義務を負わずに取得した情報及び当社から秘密保持の必要がない旨を書面で確認された情報を除きます。</p>
+      <p>2　登録ユーザーは、秘密情報を本サービスの利用の目的のみに利用するとともに、当社の書面による承諾なしに第三者に当社の秘密情報を提供、開示又は漏洩しないものとします。ただし、法令、裁判所又は政府機関の命令等に基づき開示する場合を除きます。</p>
+
+      <h2 id="art-20" tabindex="-1">第20条（個人情報の取扱い）</h2>
+      <p>当社は、登録ユーザー及び保護者から取得した個人情報を、プライバシーポリシーに基づき、適切に取り扱います。登録ユーザー及び保護者は、プライバシーポリシーに基づく個人情報の取扱いに同意するものとします。</p>
+
+      <h2 id="art-21" tabindex="-1">第21条（事例の公開）</h2>
+      <p>当社は、契約クラブの同意を得て、契約クラブの名称を本サービスの利用者として公開することができるものとします。</p>
+
+      <h2 id="art-22" tabindex="-1">第22条（有効期間）</h2>
+      <p>登録ユーザーと当社との間の本規約に基づく契約は、登録ユーザーについて第3条に基づく登録が完了した日に効力を生じ、当該登録ユーザーの登録が取り消された日、契約クラブの利用契約が終了した日又は本サービスの提供が終了した日のいずれか早い日まで有効に存続するものとします。なお、本規約に基づく契約の終了後も、当社は、ユーザー入力データを、第27条に定める規定、プライバシーポリシー及び利用契約に従い保有し、取り扱うことができます。</p>
+
+      <h2 id="art-23" tabindex="-1">第23条（本規約等の変更）</h2>
+      <p>1　当社は、本サービスの内容を変更できるものとします。</p>
+      <p>2　当社は、本規約を変更できるものとします。本規約を変更するときは、変更後の本規約の内容及び効力発生日を、効力発生日までに、当社ウェブサイトへの掲載その他当社の定める方法により登録ユーザーに周知します。変更は、登録ユーザーの一般の利益に適合する場合、又は契約の目的に反せず、変更の必要性、変更後の内容の相当性その他の事情に照らして合理的な場合に限ります。</p>
+      <p>3　前項にかかわらず、個人情報の利用目的の変更その他法令上本人の同意が必要な変更については、あらためて同意を得ます。</p>
+
+      <h2 id="art-24" tabindex="-1">第24条（連絡／通知）</h2>
+      <p>本サービスに関する問い合わせその他登録ユーザーから当社に対する連絡又は通知、及び本規約の変更に関する通知その他当社から登録ユーザーに対する連絡又は通知は、当社の定める方法で行うものとします。18歳未満の選手に対する重要な通知は、アカウントオーナーを通じて保護者にも行います。</p>
+
+      <h2 id="art-25" tabindex="-1">第25条（本規約の譲渡等）</h2>
+      <p>1　登録ユーザーは、当社の書面による事前の承諾なく、本規約上の地位又は本規約に基づく権利若しくは義務につき、第三者に対し、譲渡、移転、担保設定、その他の処分をすることはできません。</p>
+      <p>2　当社は本サービスにかかる事業を第三者に譲渡（事業譲渡、会社分割その他態様の如何を問わないものとします。）した場合には、当該譲渡に伴い本規約上の地位、本規約に基づく権利及び義務並びに登録ユーザーの登録情報その他のデータを当該譲渡の譲受人に承継させることができるものとします。この場合、譲受人は、個人情報を法令、本規約及びプライバシーポリシーの範囲で取り扱います。</p>
+
+      <h2 id="art-26" tabindex="-1">第26条（分離可能性）</h2>
+      <p>本規約のいずれかの条項又はその一部が、消費者契約法その他の法令等により無効又は執行不能と判断された場合であっても、本規約の残りの規定及び一部が無効又は執行不能と判断された規定の残りの部分は、継続して完全に効力を有するものとします。</p>
+
+      <h2 id="art-27" tabindex="-1">第27条（存続規定）</h2>
+      <p>第5条第1項（未払がある場合に限ります。）、第6条第2項、第9条、第10条、第11条、第13条第4項、第14条、第15条第3項、第17条から第20条まで、並びに第25条から第29条までの規定は、本規約に基づく契約の終了後も有効に存続するものとします。ただし、第19条については、契約の終了後5年間に限り存続するものとします。</p>
+
+      <h2 id="art-28" tabindex="-1">第28条（準拠法及び管轄裁判所）</h2>
+      <p>本規約の準拠法は日本法とし、本規約に起因し又は関連する一切の紛争については、水戸地方裁判所土浦支部を第一審の専属的合意管轄裁判所とします。ただし、当社と契約クラブとの間では、当社と契約クラブとの間の覚書その他の利用契約の定めが優先します。</p>
+
+      <h2 id="art-29" tabindex="-1">第29条（協議解決）</h2>
+      <p>当社及び登録ユーザーは、本規約に定めのない事項又は本規約の解釈に疑義が生じた場合には、互いに信義誠実の原則に従って協議のうえ速やかに解決を図るものとします。</p>
+
+      <div class="policy-sign">
+        <p>【2026年11月30日制定】</p>
+        <p>株式会社Odonata</p>
+        <p>茨城県つくば市小野崎1130番地</p>
+        <p>代表取締役　横田陽生</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+</main>
+
+<!-- #partial:footer -->
+<!-- 全ページ共通フッター（単一ソース：partials/footer.html → tools/build-partials.mjs で全ページへ同期） -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/odonata-logo-white.png" alt="Odonata" width="286" height="96">
+        <p><span class="np">サッカーチームのデータを、</span><span class="np">その関係性まで含めて分析し、</span><span class="np">現場の意思決定に</span><span class="np">つなげます。</span></p>
+      </div>
+      <div class="foot-col">
+        <h3>Service</h3>
+        <a href="service-analysis.html">データ分析・伴走支援</a>
+        <a href="service-platform.html">データプラットフォーム</a>
+        <a href="pricing.html">料金</a>
+      </div>
+      <div class="foot-col">
+        <h3>About</h3>
+        <a href="research.html">実績・研究</a>
+        <a href="approach.html">複雑系アプローチとは</a>
+        <a href="company.html">会社情報</a>
+        <a href="philosophy.html">Philosophy</a>
+      </div>
+      <div class="foot-col" data-ga-location="footer">
+        <h3>Contact</h3>
+        <a href="https://odonata-demo.onrender.com/login" target="_blank" rel="noopener" data-demo="footer">デモを見る<span class="sr-only">（新しいタブで開きます）</span></a>
+        <a href="news.html">ニュース</a>
+        <a href="contact.html">資料請求・お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year></span> 株式会社Odonata</span>
+    </div>
+  </div>
+</footer>
+<!-- /#partial:footer -->
+
+<script src="assets/site.js"></script>
+</body>
+</html>
