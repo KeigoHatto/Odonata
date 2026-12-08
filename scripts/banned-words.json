@@ -12,72 +12,56 @@
       "text": "設立準備中",
       "in": ["html"],
       "reason": "2026-10-13 に設立済み。古い表記",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "pre-incorporation-2",
       "text": "設立予定",
       "in": ["html"],
       "reason": "2026-10-13 に設立済み。古い表記",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "pre-incorporation-3",
       "text": "Preparing to incorporate",
       "in": ["html"],
       "reason": "2026-10-13 に設立済み。古い表記",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "pre-incorporation-4",
       "text": "planned for 2027",
       "in": ["html"],
       "reason": "2026-10-13 に設立済み。古い表記",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "company-name-1",
       "text": "株式会社オドナータ",
       "in": ["html"],
       "reason": "商号の誤記。正しくは「株式会社Odonata」（前株・頭文字だけ大文字）",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "company-name-2",
       "text": "ODONATA株式会社",
       "in": ["html"],
       "reason": "商号の誤記。正しくは「株式会社Odonata」（前株・頭文字だけ大文字）",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "company-name-3",
       "text": "Odonata株式会社",
       "in": ["html"],
       "reason": "商号の誤記。正しくは「株式会社Odonata」（前株・頭文字だけ大文字）",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "company-name-4",
       "text": "株式会社ODONATA",
       "in": ["html"],
       "reason": "商号の誤記。正しくは「株式会社Odonata」（前株・頭文字だけ大文字）",
-      "allow": [],
-      "exclude": ["privacy.html"],
-      "note": "privacy.html は今回改定しないため一時的に外す。プライバシーポリシー改定時に外す（exclude を消す）"
+      "allow": []
     },
     {
       "id": "founder-name",

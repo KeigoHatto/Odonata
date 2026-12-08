@@ -288,5 +288,6 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 - [x] **P63** フッター（partials・単独ページ）に「利用規約」「Terms of Use」、contact.html の同意文の確認
   - guide・philosophy・kessan のフッターには PP へのリンクが無い（ロゴとコピーライトのみ）ため、手での追加はなし
   - contact.html の同意文は privacy.html を指したまま・文言は変えていない。en/contact.html の同意文は「Privacy Policy (Japanese)」→ /privacy.html のまま（要判断）
-- [ ] **P64** sitemap（terms・en/terms・en/privacy）、`npm run seo` の privacy.html の一時例外を外す
+- [x] **P64** sitemap（terms・en/terms・en/privacy）、`npm run seo` の privacy.html の一時例外を外す
+  - 例外を外したあと privacy・terms（日英）とも error 0。title・description の長さの warn は指示書指定の文言のため残す
 - [ ] **P65** 本文の一致確認・check / seo / a11y・push・本番確認

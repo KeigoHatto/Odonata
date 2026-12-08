@@ -32,6 +32,7 @@ const PAGES = [
   ['news.html', '0.6', 'weekly'],
   ['philosophy.html', '0.5', 'yearly'],
   ['guide.html', '0.4', 'monthly'],
+  ['terms.html', '0.3', 'yearly'],
   ['privacy.html', '0.3', 'yearly'],
   // 英語版（§14-1：/en/ サブディレクトリ）。en/index.html は /en/ として出力する
   ['en/index.html', '0.9', 'weekly'],
@@ -41,6 +42,8 @@ const PAGES = [
   ['en/approach.html', '0.6', 'monthly'],
   ['en/company.html', '0.6', 'monthly'],
   ['en/contact.html', '0.6', 'monthly'],
+  ['en/terms.html', '0.2', 'yearly'],
+  ['en/privacy.html', '0.2', 'yearly'],
 ];
 
 const today = new Date().toISOString().slice(0, 10);
