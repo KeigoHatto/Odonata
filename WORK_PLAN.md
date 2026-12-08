@@ -281,7 +281,8 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 正は 2026-11-30 にモンテディオ山形へ提出した版。**本文は一字一句変えない**（見出し・目次・アンカー・リンクだけ足す）。
 要確認1〜3は初期値で実装：住所は本文どおり番地まで（company.html は変えない）／英語の社名は Odonata Inc.／英語版は参考訳で日本語版が優先。
 
-- [ ] **P60** `privacy.html`：本文を 11/30 版に差し替え（目次 sec-1〜16、title・description）
+- [x] **P60** `privacy.html`：本文を 11/30 版に差し替え（目次 sec-1〜16、title・description）
+  - 旧PPの第7条（id="player-data"）が無くなるため、service-platform.html・en/service-platform.html のリンクからアンカーだけ外した
 - [ ] **P61** `terms.html`（新規）：利用規約（目次 art-1〜29、末尾の右寄せブロック、hreflang）
 - [ ] **P62** `en/privacy.html`・`en/terms.html`（新規）：参考訳の注記と日本語版へのリンク、hreflang の相互参照
 - [ ] **P63** フッター（partials・単独ページ）に「利用規約」「Terms of Use」、contact.html の同意文の確認

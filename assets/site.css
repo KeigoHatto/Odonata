@@ -697,3 +697,35 @@ canvas.netbg{position:absolute;inset:0;width:100%;height:100%;display:block;poin
 /* ───── 横スクロールの発生源を作らない（overflow-x:hidden で隠さない） ───── */
 .wrap,.hero-grid,.hero-vis,.hero-offer,.split,.about-grid,.why-fig,.proof,.sources{min-width:0}
 .hero-photo img,.about-photo img,.an-photo img,.pf-photo img{max-width:100%}
+
+/* ───── 利用規約・プライバシーポリシー（privacy / terms と en/ の同名ページで共有） ─────
+   本文は弁護士確認済みの原文を一字一句そのまま載せる。段落先頭の「1　」「(1)　」「1.1　」は
+   本文の一部として打ってあるため、<ol> の自動番号は使わずすべて <p> で組む（番号が二重になる）。
+   本文の幅は --measure-body（全角40字）＋左右の内余白。 */
+.phero p.policy-date{margin-top:4px}
+.policy-trans-note{max-width:var(--measure-body);margin-top:18px;padding:12px 16px;
+  border:1px solid currentColor;border-radius:var(--radius-sm);font-size:15px;line-height:1.7}
+.policy-trans-note a{text-decoration:underline;text-underline-offset:3px;color:#fff}
+.policy{max-width:calc(var(--measure-body) + 104px);margin:48px auto 0;background:var(--color-bg-surface);
+  border:1px solid var(--color-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,4vw,52px)}
+/* 段落間は 1em。行送り 28.8px に対して段落の行送りは 44.8px（1.56倍）になる */
+.policy p{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text);margin:1em 0 0}
+.policy > p:first-child{margin-top:0}
+.policy p.policy-item{padding-left:1em}
+/* 目次から飛んだ先は固定ヘッダー（68px）の下に出す。:target で飛び先の条を色で示す */
+.policy h2{font-size:var(--font-size-h3);font-weight:800;line-height:1.5;color:var(--color-navy);
+  margin:var(--space-block) -8px 0;padding:4px 8px 8px;border-bottom:1.5px solid var(--color-border);
+  border-radius:6px 6px 0 0;scroll-margin-top:88px}
+.policy h2:target{background:var(--color-bg)}
+/* URL をそのままリンク文字にしているため、狭い画面では URL の途中で折り返させる（break-all は使わない） */
+.policy a{color:var(--color-primary-strong);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.policy a:hover{text-decoration-thickness:2px}
+.policy-toc{margin-top:var(--space-block);padding:20px 24px;background:var(--color-bg-subtle);
+  border:1px solid var(--color-border);border-radius:var(--radius-sm)}
+.policy .policy-toc h2{margin:0;padding:0;border:0;font-size:var(--font-size-body)}
+.policy-toc ul{list-style:none;margin:8px 0 0;padding:0}
+.policy-toc li{font-size:15px;line-height:1.7;padding:3px 0;break-inside:avoid}
+.policy-toc-cols ul{columns:2;column-gap:32px}
+@media(max-width:760px){.policy-toc-cols ul{columns:1}}
+.policy-sign{margin-top:var(--space-block);text-align:right}
+.policy-sign p{margin-top:0}
