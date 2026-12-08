@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-17T11:24:05.525Z",
+ "generatedAt": "2026-12-08T15:01:27.417Z",
  "pages": {
   "approach.html": {
    "axe": {
@@ -746,7 +746,7 @@
       120,
       183
      ],
-     "glyphPixels": 265
+     "glyphPixels": 260
     },
     {
      "width": 768,
@@ -774,7 +774,7 @@
       123,
       185
      ],
-     "glyphPixels": 853
+     "glyphPixels": 831
     },
     {
      "width": 1280,
@@ -788,7 +788,7 @@
       122,
       185
      ],
-     "glyphPixels": 970
+     "glyphPixels": 944
     },
     {
      "width": 1440,
@@ -1365,7 +1365,7 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 2,
+       "count": 3,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
         "Element content contains only non-text characters",
@@ -1373,7 +1373,8 @@
        ],
        "examples": [
         ".caret",
-        "h1"
+        "h1",
+        ".lead"
        ]
       }
      ]
@@ -1384,7 +1385,7 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 2,
+       "count": 3,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
         "Element content contains only non-text characters",
@@ -1392,7 +1393,8 @@
        ],
        "examples": [
         ".caret",
-        "h1"
+        "h1",
+        ".lead"
        ]
       }
      ]
@@ -1403,7 +1405,7 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 3,
+       "count": 4,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
         "Element content contains only non-text characters",
@@ -1424,7 +1426,7 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 2,
+       "count": 3,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
         "Element content contains only non-text characters",
@@ -1432,7 +1434,8 @@
        ],
        "examples": [
         ".caret",
-        "h1"
+        "h1",
+        ".lead"
        ]
       }
      ]
@@ -1454,12 +1457,12 @@
    },
    "gradient": [],
    "spacing": {
-    "before": 6,
+    "before": 11,
     "clipped": [
      "span.sr-only"
     ],
-    "clippedCount": 2,
-    "pageOverflow": false
+    "clippedCount": 7,
+    "pageOverflow": true
    },
    "gradientText": [],
    "gradientTextSkipped": []
@@ -1825,6 +1828,116 @@
      "div.cta.reveal"
     ],
     "clippedCount": 5,
+    "pageOverflow": true
+   },
+   "gradientText": [],
+   "gradientTextSkipped": []
+  },
+  "terms.html": {
+   "axe": {
+    "default": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 3,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".lead"
+       ]
+      }
+     ]
+    },
+    "hover": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 3,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".lead"
+       ]
+      }
+     ]
+    },
+    "focus+focus-visible": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 4,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined because it is overlapped by another element",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "span[aria-current=\"page\"]",
+        "h1"
+       ]
+      }
+     ]
+    },
+    "active": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 3,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".lead"
+       ]
+      }
+     ]
+    }
+   },
+   "reflow": {
+    "320": {
+     "scrollWidth": 320,
+     "over": []
+    },
+    "640": {
+     "scrollWidth": 640,
+     "over": []
+    },
+    "1280": {
+     "scrollWidth": 1280,
+     "over": []
+    }
+   },
+   "gradient": [],
+   "spacing": {
+    "before": 6,
+    "clipped": [
+     "span.sr-only"
+    ],
+    "clippedCount": 2,
     "pageOverflow": true
    },
    "gradientText": [],
@@ -2344,7 +2457,7 @@
       119,
       182
      ],
-     "glyphPixels": 560
+     "glyphPixels": 562
     },
     {
      "width": 768,
@@ -2386,7 +2499,7 @@
       121,
       184
      ],
-     "glyphPixels": 1657
+     "glyphPixels": 1666
     },
     {
      "width": 1440,
@@ -2400,7 +2513,7 @@
       121,
       184
      ],
-     "glyphPixels": 1663
+     "glyphPixels": 1666
     },
     {
      "width": 1920,
@@ -2417,6 +2530,115 @@
      "glyphPixels": 1666
     }
    ],
+   "gradientTextSkipped": []
+  },
+  "en/privacy.html": {
+   "axe": {
+    "default": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "hover": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "focus+focus-visible": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "active": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    }
+   },
+   "reflow": {
+    "320": {
+     "scrollWidth": 320,
+     "over": []
+    },
+    "640": {
+     "scrollWidth": 640,
+     "over": []
+    },
+    "1280": {
+     "scrollWidth": 1280,
+     "over": []
+    }
+   },
+   "gradient": [],
+   "spacing": {
+    "before": 9,
+    "clipped": [
+     "span.sr-only"
+    ],
+    "clippedCount": 5,
+    "pageOverflow": false
+   },
+   "gradientText": [],
    "gradientTextSkipped": []
   },
   "en/research.html": {
@@ -2780,17 +3002,124 @@
    },
    "gradientText": [],
    "gradientTextSkipped": []
+  },
+  "en/terms.html": {
+   "axe": {
+    "default": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "hover": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "focus+focus-visible": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    },
+    "active": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "count": 6,
+       "help": "Elements must meet minimum color contrast ratio thresholds",
+       "reasons": [
+        "Element content contains only non-text characters",
+        "Element's background color could not be determined due to a pseudo element"
+       ],
+       "examples": [
+        ".caret",
+        "h1",
+        ".policy-date"
+       ]
+      }
+     ]
+    }
+   },
+   "reflow": {
+    "320": {
+     "scrollWidth": 320,
+     "over": []
+    },
+    "640": {
+     "scrollWidth": 640,
+     "over": []
+    },
+    "1280": {
+     "scrollWidth": 1280,
+     "over": []
+    }
+   },
+   "gradient": [],
+   "spacing": {
+    "before": 4,
+    "clipped": [],
+    "clippedCount": 0,
+    "pageOverflow": false
+   },
+   "gradientText": [],
+   "gradientTextSkipped": []
   }
  },
  "summary": {
   "violations": 0,
-  "incomplete": 3569,
+  "incomplete": 3634,
   "incompleteByReason": {
-   "Element content contains only non-text characters": 3382,
+   "Element content contains only non-text characters": 3447,
    "Element's background color could not be determined due to a background gradient": 2900,
    "Element's background color could not be determined because element contains an image node": 1494,
-   "Element's background color could not be determined because it is overlapped by another element": 792,
-   "Element's background color could not be determined due to a pseudo element": 2045
+   "Element's background color could not be determined because it is overlapped by another element": 797,
+   "Element's background color could not be determined due to a pseudo element": 2110
   },
   "reflow320Fail": [],
   "gradientFail": [],

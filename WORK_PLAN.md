@@ -290,4 +290,6 @@ privacy.html の本文は触らない（共通フッターの同期による1行
   - contact.html の同意文は privacy.html を指したまま・文言は変えていない。en/contact.html の同意文は「Privacy Policy (Japanese)」→ /privacy.html のまま（要判断）
 - [x] **P64** sitemap（terms・en/terms・en/privacy）、`npm run seo` の privacy.html の一時例外を外す
   - 例外を外したあと privacy・terms（日英）とも error 0。title・description の長さの warn は指示書指定の文言のため残す
-- [ ] **P65** 本文の一致確認・check / seo / a11y・push・本番確認
+- [x] **P65** 本文の一致確認・check / seo / a11y・push・本番確認
+  - 本文の一致（2026-12-09）：4ページとも段落ごと・全文とも一致（privacy 89段落／terms 159／en/privacy 90／en/terms 160）
+  - 検査：check 通過 / seo error 12（すべて以前からの「一元管理」10・「ダウンロード」2）・warn 35（増えた7件は新ページの title・description の長さ）/ a11y 違反0（作業前と同じ）
