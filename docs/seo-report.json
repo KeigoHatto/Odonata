@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T15:01:25.975Z",
+ "generatedAt": "2026-12-15T16:13:08.765Z",
  "summary": {
   "error": 12,
   "warn": 35,
@@ -225,7 +225,7 @@
    "rule": "news-freshness",
    "file": "news.html",
    "line": 1,
-   "message": "最新のお知らせが 2026-10-17（52日前）。45日以上更新がありません"
+   "message": "最新のお知らせが 2026-10-17（59日前）。45日以上更新がありません"
   },
   {
    "level": "warn",

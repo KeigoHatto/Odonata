@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T15:01:27.417Z",
+ "generatedAt": "2026-12-15T16:13:10.324Z",
  "pages": {
   "approach.html": {
    "axe": {
@@ -732,7 +732,7 @@
       121,
       184
      ],
-     "glyphPixels": 270
+     "glyphPixels": 269
     },
     {
      "width": 390,
@@ -768,13 +768,13 @@
      "text": "データ分析",
      "size": 43.008,
      "need": 3,
-     "min": 4.1,
+     "min": 4.14,
      "worst": [
-      12,
-      123,
+      13,
+      122,
       185
      ],
-     "glyphPixels": 831
+     "glyphPixels": 837
     },
     {
      "width": 1280,
@@ -788,7 +788,7 @@
       122,
       185
      ],
-     "glyphPixels": 944
+     "glyphPixels": 970
     },
     {
      "width": 1440,
@@ -2457,7 +2457,7 @@
       119,
       182
      ],
-     "glyphPixels": 562
+     "glyphPixels": 558
     },
     {
      "width": 768,
@@ -2485,7 +2485,7 @@
       121,
       184
      ],
-     "glyphPixels": 1415
+     "glyphPixels": 1392
     },
     {
      "width": 1280,
@@ -2527,7 +2527,7 @@
       121,
       184
      ],
-     "glyphPixels": 1666
+     "glyphPixels": 1653
     }
    ],
    "gradientTextSkipped": []

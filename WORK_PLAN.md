@@ -305,4 +305,6 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 - [x] **R1** `terms.html`・`en/terms.html`：第9条第3項・第23条第2項・制定日（上部と末尾）
 - [x] **R2** `privacy.html`・`en/privacy.html`：第7条・第12.1項・制定日（上部と末尾）
 - [x] **R3** `sitemap.xml` の4ページの lastmod を実装日に
-- [ ] **R4** 本文の一致確認・check / seo / a11y・push・本番確認
+- [x] **R4** 本文の一致確認・check / seo / a11y・push・本番確認
+  - 本文の一致（2026-12-16）：4ページとも12/3版と段落ごと・全文とも一致（privacy 89段落／terms 159／en/privacy 90／en/terms 160）
+  - 検査：check 通過 / seo error 12（以前からの「一元管理」10・「ダウンロード」2。規約・PPは0）・warn 35（前回と同じ）/ a11y 違反0（前回と同じ）
