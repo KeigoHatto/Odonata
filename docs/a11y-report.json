@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T16:13:10.324Z",
+ "generatedAt": "2026-12-15T16:46:18.564Z",
  "pages": {
   "approach.html": {
    "axe": {
@@ -726,11 +726,11 @@
      "text": "データ分析",
      "size": 30,
      "need": 3,
-     "min": 4.2,
+     "min": 4.31,
      "worst": [
       13,
-      121,
-      184
+      119,
+      182
      ],
      "glyphPixels": 269
     },
@@ -740,13 +740,13 @@
      "text": "データ分析",
      "size": 30,
      "need": 3,
-     "min": 4.25,
+     "min": 4.31,
      "worst": [
       13,
-      120,
-      183
+      119,
+      182
      ],
-     "glyphPixels": 260
+     "glyphPixels": 269
     },
     {
      "width": 768,
@@ -760,7 +760,7 @@
       120,
       183
      ],
-     "glyphPixels": 313
+     "glyphPixels": 323
     },
     {
      "width": 1024,
@@ -774,7 +774,7 @@
       122,
       185
      ],
-     "glyphPixels": 837
+     "glyphPixels": 864
     },
     {
      "width": 1280,
@@ -788,7 +788,7 @@
       122,
       185
      ],
-     "glyphPixels": 970
+     "glyphPixels": 996
     },
     {
      "width": 1440,
@@ -802,7 +802,7 @@
       122,
       185
      ],
-     "glyphPixels": 970
+     "glyphPixels": 961
     },
     {
      "width": 1920,
@@ -816,7 +816,7 @@
       122,
       185
      ],
-     "glyphPixels": 970
+     "glyphPixels": 995
     }
    ],
    "gradientTextSkipped": []
@@ -1055,17 +1055,17 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 46,
+       "count": 38,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
-        "Element's background color could not be determined due to a background gradient",
         "Element's background color could not be determined because it is overlapped by another element",
-        "Element's background color could not be determined because element contains an image node"
+        "Element's background color could not be determined because element contains an image node",
+        "Element's background color could not be determined due to a pseudo element"
        ],
        "examples": [
-        "#navLinks > a[href=\"index.html\"]",
-        "#navLinks > a[href$=\"approach.html\"]",
-        ".active"
+        "text[y=\"184\"]",
+        "text[y=\"202\"]",
+        "text[y=\"14\"]"
        ]
       }
      ]
@@ -1076,17 +1076,17 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 45,
+       "count": 38,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
-        "Element's background color could not be determined due to a background gradient",
         "Element's background color could not be determined because it is overlapped by another element",
-        "Element's background color could not be determined because element contains an image node"
+        "Element's background color could not be determined because element contains an image node",
+        "Element's background color could not be determined due to a pseudo element"
        ],
        "examples": [
-        "#navLinks > a[href=\"index.html\"]",
-        "#navLinks > a[href$=\"approach.html\"]",
-        ".active"
+        "text[y=\"184\"]",
+        "text[y=\"202\"]",
+        "text[y=\"14\"]"
        ]
       }
      ]
@@ -1097,17 +1097,17 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 46,
+       "count": 38,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
-        "Element's background color could not be determined due to a background gradient",
         "Element's background color could not be determined because it is overlapped by another element",
-        "Element's background color could not be determined because element contains an image node"
+        "Element's background color could not be determined because element contains an image node",
+        "Element's background color could not be determined due to a pseudo element"
        ],
        "examples": [
-        "#navLinks > a[href=\"index.html\"]",
-        "#navLinks > a[href$=\"approach.html\"]",
-        ".active"
+        "text[y=\"184\"]",
+        "text[y=\"202\"]",
+        "text[y=\"14\"]"
        ]
       }
      ]
@@ -1118,17 +1118,17 @@
       {
        "id": "color-contrast",
        "impact": "serious",
-       "count": 46,
+       "count": 38,
        "help": "Elements must meet minimum color contrast ratio thresholds",
        "reasons": [
-        "Element's background color could not be determined due to a background gradient",
         "Element's background color could not be determined because it is overlapped by another element",
-        "Element's background color could not be determined because element contains an image node"
+        "Element's background color could not be determined because element contains an image node",
+        "Element's background color could not be determined due to a pseudo element"
        ],
        "examples": [
-        "#navLinks > a[href=\"index.html\"]",
-        "#navLinks > a[href$=\"approach.html\"]",
-        ".active"
+        "text[y=\"184\"]",
+        "text[y=\"202\"]",
+        "text[y=\"14\"]"
        ]
       }
      ]
@@ -2437,13 +2437,13 @@
      "text": "relationships",
      "size": 30,
      "need": 3,
-     "min": 4.36,
+     "min": 4.31,
      "worst": [
       13,
-      118,
-      181
+      119,
+      182
      ],
-     "glyphPixels": 553
+     "glyphPixels": 584
     },
     {
      "width": 390,
@@ -2453,11 +2453,11 @@
      "need": 3,
      "min": 4.31,
      "worst": [
-      12,
+      13,
       119,
       182
      ],
-     "glyphPixels": 558
+     "glyphPixels": 589
     },
     {
      "width": 768,
@@ -2465,13 +2465,13 @@
      "text": "relationships",
      "size": 32.256,
      "need": 3,
-     "min": 4.31,
+     "min": 4.36,
      "worst": [
       13,
-      119,
-      182
+      118,
+      181
      ],
-     "glyphPixels": 661
+     "glyphPixels": 644
     },
     {
      "width": 1024,
@@ -2485,7 +2485,7 @@
       121,
       184
      ],
-     "glyphPixels": 1392
+     "glyphPixels": 1479
     },
     {
      "width": 1280,
@@ -2499,7 +2499,7 @@
       121,
       184
      ],
-     "glyphPixels": 1666
+     "glyphPixels": 1747
     },
     {
      "width": 1440,
@@ -2513,7 +2513,7 @@
       121,
       184
      ],
-     "glyphPixels": 1666
+     "glyphPixels": 1708
     },
     {
      "width": 1920,
@@ -2527,7 +2527,7 @@
       121,
       184
      ],
-     "glyphPixels": 1653
+     "glyphPixels": 1749
     }
    ],
    "gradientTextSkipped": []
@@ -3113,13 +3113,13 @@
  },
  "summary": {
   "violations": 0,
-  "incomplete": 3634,
+  "incomplete": 3603,
   "incompleteByReason": {
    "Element content contains only non-text characters": 3447,
-   "Element's background color could not be determined due to a background gradient": 2900,
-   "Element's background color could not be determined because element contains an image node": 1494,
-   "Element's background color could not be determined because it is overlapped by another element": 797,
-   "Element's background color could not be determined due to a pseudo element": 2110
+   "Element's background color could not be determined due to a background gradient": 2717,
+   "Element's background color could not be determined because element contains an image node": 1463,
+   "Element's background color could not be determined because it is overlapped by another element": 766,
+   "Element's background color could not be determined due to a pseudo element": 2262
   },
   "reflow320Fail": [],
   "gradientFail": [],

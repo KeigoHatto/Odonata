@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getodonata.com/sitemap.xml
+Sitemap: https://odonata.co.jp/sitemap.xml

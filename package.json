@@ -2,7 +2,7 @@
   "name": "odonata-site",
   "private": true,
   "type": "module",
-  "description": "getodonata.com。サイト本体は依存なしの静的HTML。ここにあるのは検査用の開発依存のみ。",
+  "description": "odonata.co.jp（2026-12 に getodonata.com から移行）。サイト本体は依存なしの静的HTML。ここにあるのは検査用の開発依存のみ。",
   "scripts": {
     "a11y": "node scripts/a11y-check.mjs",
     "seo": "node scripts/seo-check.mjs",

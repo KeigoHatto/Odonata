@@ -120,6 +120,13 @@
       "in": ["css"],
       "reason": "フォーカスリングを消さない（§8-1）",
       "allow": []
+    },
+    {
+      "id": "old-domain",
+      "text": "https://getodonata.com",
+      "in": ["html"],
+      "reason": "2026-12 に正式ドメインを odonata.co.jp に移行（WEB-29）。サイト内の URL は https://odonata.co.jp で書く。決算公告の URL（https://getodonata.com/kessan.html）は登記事項のため維持し、ページ内で書く必要があれば allow に足す。app.getodonata.com など getodonata.com のサブドメインは対象外（この文字列に一致しない）",
+      "allow": []
     }
   ]
 }

@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://getodonata.com';
+const ORIGIN = 'https://odonata.co.jp';
 const check = process.argv.includes('--check');
 
 // ファイル名 → [priority, changefreq]。「/」は index.html を指す
