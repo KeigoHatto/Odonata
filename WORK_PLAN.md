@@ -304,5 +304,5 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 
 - [x] **R1** `terms.html`・`en/terms.html`：第9条第3項・第23条第2項・制定日（上部と末尾）
 - [x] **R2** `privacy.html`・`en/privacy.html`：第7条・第12.1項・制定日（上部と末尾）
-- [ ] **R3** `sitemap.xml` の4ページの lastmod を実装日に
+- [x] **R3** `sitemap.xml` の4ページの lastmod を実装日に
 - [ ] **R4** 本文の一致確認・check / seo / a11y・push・本番確認
