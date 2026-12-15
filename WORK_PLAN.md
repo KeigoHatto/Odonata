@@ -303,6 +303,6 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 改善ログの番号：v21 は Notion で ID 28 を採番（2026-12-16）。※ v19 のコミットは git 履歴から WEB-27 としたが、Notion の ID 27 は別の候補（TOP のニュース欄）だった。
 
 - [x] **R1** `terms.html`・`en/terms.html`：第9条第3項・第23条第2項・制定日（上部と末尾）
-- [ ] **R2** `privacy.html`・`en/privacy.html`：第7条・第12.1項・制定日（上部と末尾）
+- [x] **R2** `privacy.html`・`en/privacy.html`：第7条・第12.1項・制定日（上部と末尾）
 - [ ] **R3** `sitemap.xml` の4ページの lastmod を実装日に
 - [ ] **R4** 本文の一致確認・check / seo / a11y・push・本番確認
