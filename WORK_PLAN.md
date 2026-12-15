@@ -308,3 +308,18 @@ privacy.html の本文は触らない（共通フッターの同期による1行
 - [x] **R4** 本文の一致確認・check / seo / a11y・push・本番確認
   - 本文の一致（2026-12-16）：4ページとも12/3版と段落ごと・全文とも一致（privacy 89段落／terms 159／en/privacy 90／en/terms 160）
   - 検査：check 通過 / seo error 12（以前からの「一元管理」10・「ダウンロード」2。規約・PPは0）・warn 35（前回と同じ）/ a11y 違反0（前回と同じ）
+
+---
+
+## 1.14｜正式ドメインを odonata.co.jp に移す（改善ログ WEB-29）
+
+ブランチ `feature/odonata-co-jp` で作業し、プルリクエストで澤田が確認してからマージする（マージ＝本番切り替え）。
+前提：odonata.co.jp は 2026-12-15 登録、DNS は Cloudflare（2026-12-16 有効化、レコード0件）。
+**決算公告URL `https://getodonata.com/kessan.html` は登記事項のため維持**（転送しない。2026-12-16 澤田判断、変更登記はしない）。
+app など getodonata.com のサブドメインは変えない。利用規約・PP の本文（「当社ウェブサイト」の定義に getodonata.com とあり、ドメイン変更後も含む旨の記載あり）は一字一句変えない。
+
+- [ ] **D1** `tools/build-sitemap.mjs` の ORIGIN と `sitemap.xml`、`robots.txt` の Sitemap 行
+- [ ] **D2** 全ページ（ja・en）の canonical・hreflang・og:url・og:image・構造化データを `https://odonata.co.jp` に
+- [ ] **D3** `npm run seo` に `https://getodonata.com` の残存を error で追加（kessan 関連は例外）、`package.json` の説明
+- [ ] **D4** `CNAME` を odonata.co.jp に（マージ＝本番切り替え。DNS と Cloudflare の準備ができてから）
+- [ ] **D5** 検査（check / seo / a11y）・本番確認（odonata.co.jp・getodonata.com の転送・kessan.html の200・app のログイン）
