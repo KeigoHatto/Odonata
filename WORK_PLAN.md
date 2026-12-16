@@ -323,4 +323,7 @@ app など getodonata.com のサブドメインは変えない。利用規約・
 - [x] **D3** `npm run seo` に `https://getodonata.com` の残存を error で追加（kessan 関連は例外）、`package.json` の説明
 - [x] **D4** `CNAME` を odonata.co.jp に（マージ＝本番切り替え。DNS と Cloudflare の準備ができてから）
   - ブランチ上の検査（2026-12-16）：check 通過 / seo error 12（以前からの「一元管理」10・「ダウンロード」2。旧ドメインの残存は0）・warn 35（前回と同じ）/ a11y 違反0（前回と同じ）
-- [ ] **D5** 検査（check / seo / a11y）・本番確認（odonata.co.jp・getodonata.com の転送・kessan.html の200・app のログイン）
+- [x] **D5** 検査（check / seo / a11y）・本番確認（odonata.co.jp・getodonata.com の転送・kessan.html の200・app のログイン）
+  - 2026-12-16 マージ（PR #1）後の本番確認：odonata.co.jp 200（HTTPS可）、www.odonata.co.jp → odonata.co.jp 301、getodonata.com / www（パス・クエリ維持）→ odonata.co.jp 301、getodonata.com/kessan.html 200（Cloudflare Worker `getodonata-kessan` が odonata.co.jp/kessan.html を返す）、app・nagoya・yamagata はログイン画面へ（変更なし）
+  - Cloudflare（getodonata.com）：@ の A 4件と www を Proxied に変更、Redirect Rule「getodonata.com to odonata.co.jp (keep kessan.html)」、Worker ルート `getodonata.com/kessan.html`
+  - 残り：GitHub Pages の Enforce HTTPS（リポジトリ管理者）、GA4・Clarity・Search Console のドメイン変更
