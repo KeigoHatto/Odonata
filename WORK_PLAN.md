@@ -327,3 +327,14 @@ app など getodonata.com のサブドメインは変えない。利用規約・
   - 2026-12-16 マージ（PR #1）後の本番確認：odonata.co.jp 200（HTTPS可）、www.odonata.co.jp → odonata.co.jp 301、getodonata.com / www（パス・クエリ維持）→ odonata.co.jp 301、getodonata.com/kessan.html 200（Cloudflare Worker `getodonata-kessan` が odonata.co.jp/kessan.html を返す）、app・nagoya・yamagata はログイン画面へ（変更なし）
   - Cloudflare（getodonata.com）：@ の A 4件と www を Proxied に変更、Redirect Rule「getodonata.com to odonata.co.jp (keep kessan.html)」、Worker ルート `getodonata.com/kessan.html`
   - 残り：GitHub Pages の Enforce HTTPS（リポジトリ管理者）、GA4・Clarity・Search Console のドメイン変更
+
+## 1.15｜問い合わせ先を共有アドレス contact@odonata.co.jp に揃える
+
+2026-12-21 澤田判断。Google Workspace（横田の1アカウント）と、メンバー全員に届くグループ contact@odonata.co.jp の設定が完了したため。
+ブランチ `feature/contact-address` で作業し、プルリクエストで澤田が確認してからマージする。
+
+- [x] **C1** 問い合わせフォームの送付先 `CONTACT_TO`（`contact.html`・`en/contact.html`）を横田の個人Gmailから contact@odonata.co.jp に
+- [x] **C2** プライバシーポリシー「お問い合わせ窓口」の E-mail（`privacy.html`・`en/privacy.html`）を odonata913@gmail.com から contact@odonata.co.jp に。本文のほかの文言と制定日は変えない
+- [x] **C3** `sitemap.xml` の lastmod 更新、検査（2026-12-21：check 通過 / seo error 0 / a11y 違反0）
+- [ ] **C4** マージ後、フォームから試しに送って contact@ のメンバー全員に届くか確認
+- 申し送り：アプリ側（app.getodonata.com）にプライバシーポリシーの問い合わせ先が載っていれば、同じく揃える
