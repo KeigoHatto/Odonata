@@ -230,7 +230,7 @@
         フォーム送信ツール（formrun / HubSpot 無料版等）の導入後は、
         この form の action をツールのエンドポイントに差し替えてください。
         現在は暫定として、送信ボタンでメール作成画面（mailto:）を開く方式です。
-        送付先アドレスは下の CONTACT_TO を独自ドメインのアドレスに変更してください。
+        送付先アドレスは下の CONTACT_TO（contact@odonata.co.jp）。
       -->
       <form id="contactForm" novalidate>
         <!-- 入力エラーはここにテキストで具体的に表示し、支援技術にも通知する -->
@@ -378,8 +378,8 @@
 
 <script src="assets/site.js"></script>
 <script>
-  // 送付先（独自ドメイン取得後に差し替え）
-  const CONTACT_TO = 'k36yokotah@gmail.com';
+  // 送付先（2026-12-21 に共有アドレス contact@ へ差し替え。メンバー全員に届く）
+  const CONTACT_TO = 'contact@odonata.co.jp';
 
   // URLパラメータで目的を事前選択（?purpose=doc|analysis|demo|media|research|other）
   (function(){
