@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T16:46:18.564Z",
+ "generatedAt": "2026-12-21T14:20:39.989Z",
  "pages": {
   "approach.html": {
    "axe": {
@@ -760,7 +760,7 @@
       120,
       183
      ],
-     "glyphPixels": 323
+     "glyphPixels": 325
     },
     {
      "width": 1024,
@@ -802,7 +802,7 @@
       122,
       185
      ],
-     "glyphPixels": 961
+     "glyphPixels": 996
     },
     {
      "width": 1920,
@@ -2457,7 +2457,7 @@
       119,
       182
      ],
-     "glyphPixels": 589
+     "glyphPixels": 587
     },
     {
      "width": 768,
@@ -2485,7 +2485,7 @@
       121,
       184
      ],
-     "glyphPixels": 1479
+     "glyphPixels": 1478
     },
     {
      "width": 1280,
