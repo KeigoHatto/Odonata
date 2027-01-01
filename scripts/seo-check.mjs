@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT = join(root, 'docs/seo-report.json');
 const NEWS_STALE_DAYS = 45;
+/* 決算公告のページは登記事項に関わるため内容を触らない。index.html への直接リンクの検査から外す */
+const INDEX_LINK_EXCLUDE = new Set(['kessan.html']);
 /* 長さの目安（指示書 v17）。ja は全角換算（半角は0.5字）、en は文字数 */
 const LIMITS = {
   title: { ja: [28, 40], en: [50, 60] },
@@ -217,6 +219,10 @@ for (const file of htmlFiles) {
     if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
       target = fileOfUrl(href.replace(/^\/\//, 'https://'));
       if (!target) { continue; } /* 外部サイトは見ない */
+    }
+    /* トップの URL が / と /index.html に割れると Search Console で重複扱いになる（WEB-34）。canonical は / と /en/ */
+    if (!INDEX_LINK_EXCLUDE.has(file) && /(^|\/)index\.html$/.test(href.split(/[?#]/)[0])) {
+      add('error', 'index-link', file, line, `index.html へ直接リンクしています：${href}（日本語は /、英語は /en/ にする）`);
     }
     const [pathPart, hash] = href.split('#');
     if (!target) {
