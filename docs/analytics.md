@@ -10,10 +10,11 @@ GA4 の測定ID：`G-X3FK9YCZG5`。ページに直接 `gtag('event', …)` を�
 | `click_demo` | 「デモを見る」系のリンク（デモ環境 `DEMO_URL` への直リンク）を押した | `location` | `<a data-demo="位置">`。値がそのまま `location` になる |
 | `click_contact` | 「資料請求・お問い合わせ」（`contact.html` へのリンク）を押した | `location` | `href` が `contact.html` を指すリンク（`?purpose=` や `#` 付きも含む） |
 | `click_login` | ログイン（`app.getodonata.com`）へのリンクを押した | `location` | `href` が `https://app.getodonata.com` で始まるリンク |
-| `generate_lead` | お問い合わせフォームの送信完了 | `purpose` | フォームが `document` に `odonata:lead`（`CustomEvent`）を dispatch する |
+| `generate_lead` | お問い合わせフォームの送信完了 | なし | formrun での送信後に開く `contact-thanks.html` が、`document` に `odonata:lead`（`CustomEvent`）を dispatch する |
 | （任意） | `data-track` を付けた要素を押した | `location` | `data-track="イベント名"`。下の「ボタンを増やすとき」 |
 
-- `generate_lead` は現状、メール作成画面（`mailto:`）を開く直前に送る。フォームツールを導入したら、送信成功の応答を受けた時点に移す。
+- `generate_lead` は、送信が成功して完了ページが開いた時点で1回だけ送る（2027-01 に formrun へ移行。それ以前はメール作成画面を開いた時点の数なので、前後の数は比べられない）。完了ページを直接開いたとき・再読み込みしたときは送らない。
+- 英語版はフォームがなくメールで受けるため、`generate_lead` は出ない。
 - ページビュー（`page_view`）は GA4 の自動計測に任せる。
 
 ### `location` の値
@@ -34,18 +35,9 @@ GA4 の測定ID：`G-X3FK9YCZG5`。ページに直接 `gtag('event', …)` を�
 
 `click_demo` は `data-demo` の値、それ以外は `data-ga-location` などから決まるため、同じページ末CTAでも `click_demo` は `cta_bottom`、`click_contact` は `footer_cta` になる（index のみ）。
 
-### `purpose` の値（`generate_lead`）
+### お問い合わせの目的
 
-フォームの `<option data-lead="…">` の値。日英フォームで共通。
-
-| 値 | 日本語フォーム | 英語フォーム |
-|---|---|---|
-| `doc` | 資料請求 | Request an overview of your services |
-| `service` | サービスについて | A question about the services |
-| `onboarding` | 導入・実証について | Implementation or a pilot |
-| `media` | 取材・メディア | Press or media |
-| `research` | 共同研究・連携 | Research collaboration |
-| `other` | その他 | Something else |
+目的別の内訳は formrun の回答一覧で見る（GA4 へは送らない）。`contact.html?purpose=…` で目的を選んだ状態にできる：`doc`（資料請求）/ `service`（サービスについて）/ `onboarding`（導入・実証について）/ `media`（取材・メディア）/ `research`（共同研究・連携）/ `other`（その他）。
 
 ## ボタンを増やすとき
 
@@ -76,11 +68,11 @@ JS は書かない。HTML に属性を足すだけにする。
 |---|---|
 | プロジェクトID | `yo97743hnq`（`partials/analytics.html` の1か所だけ） |
 | 読み込み | 公式スニペットを `async` で読み込む。`localhost` / `127.0.0.1` / `file:` では読み込まない（自分の確認作業と `npm run a11y` の検査が録画に混ざらないように） |
-| マスク | Clarity 側の設定（バランス）＋お問い合わせフォームの自由記述5欄に `data-clarity-mask="true"`（日英）。選択式の「目的」「カテゴリ」はマスクしない |
+| マスク | Clarity 側の設定（バランス）。お問い合わせフォームは formrun の埋め込み（別ドメイン）なので、入力内容は録画に入らない |
 | GA4 連携 | 設定済み（Clarity → Settings）。GA4 のセグメントから録画を開ける |
 | プライバシーポリシー | `privacy.html` の「5. Cookie・アクセス解析」に記載 |
 
-- フォームに自由記述の欄を足すときは、同じく `data-clarity-mask="true"` を付ける
+- サイト内に自由記述の欄を足すときは、 `data-clarity-mask="true"` を付ける
 - 表示速度への影響：スニペットは `async` で HTML の解析を止めない。読み込み後に録画用のスクリプト（`clarity.ms`）が追加で取得される
 
 ## 確認のしかた

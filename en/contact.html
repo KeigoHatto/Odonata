@@ -222,65 +222,12 @@
 <section id="form" style="padding-top:64px">
   <div class="wrap">
     <div class="form-card reveal">
-      <!--
-        日本語版と同じ暫定実装。送信ボタンで mailto: のメール作成画面を開く。
-        フォーム送信ツールを導入したら、日本語版と同時に action を差し替えること。
-      -->
-      <form id="contactForm" novalidate>
-        <!-- 入力エラーはここにテキストで具体的に表示し、支援技術にも通知する -->
-        <div id="formError" class="form-error" role="alert" aria-live="assertive" hidden></div>
-        <div class="form-row">
-          <label for="f-purpose">What is this about?<span class="req">Required</span></label>
-          <select id="f-purpose" required>
-            <option value="Request an overview of your services" data-lead="doc">Request an overview of your services</option>
-            <option value="A question about the services" data-lead="service">A question about the services</option>
-            <option value="Implementation or a pilot" data-lead="onboarding">Implementation or a pilot</option>
-            <option value="Press or media" data-lead="media">Press or media</option>
-            <option value="Research collaboration" data-lead="research">Research collaboration</option>
-            <option value="Something else" data-lead="other">Something else</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="f-org">Organisation<span class="req">Required</span></label>
-          <input id="f-org" data-clarity-mask="true" type="text" required autocomplete="organization">
-        </div>
-        <div class="form-row">
-          <label for="f-cat">Type of organisation<span class="req">Required</span></label>
-          <select id="f-cat" required>
-            <option value="">Please choose</option>
-            <option>Professional club</option>
-            <option>University</option>
-            <option>High school</option>
-            <option>Youth academy</option>
-            <option>Media or research institution</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="f-name">Name<span class="req">Required</span></label>
-          <input id="f-name" data-clarity-mask="true" type="text" required autocomplete="name">
-        </div>
-        <div class="form-row">
-          <label for="f-email">Email<span class="req">Required</span></label>
-          <input id="f-email" data-clarity-mask="true" type="email" required autocomplete="email">
-        </div>
-        <div class="form-row">
-          <label for="f-role">Role<span class="opt">Optional</span></label>
-          <input id="f-role" data-clarity-mask="true" type="text">
-        </div>
-        <div class="form-row">
-          <label for="f-msg">Message<span class="opt">Optional</span></label>
-          <textarea id="f-msg" data-clarity-mask="true"></textarea>
-        </div>
-        <label class="form-consent">
-          <input type="checkbox" id="f-consent">
-          <span>I agree to the <a href="/privacy.html" target="_blank" rel="noopener" lang="ja" hreflang="ja">Privacy Policy (Japanese)</a>. Your details will be used only to respond to this enquiry and to send the material you asked for.</span>
-        </label>
-        <div class="center">
-          <button type="submit" class="btn btn-blue" id="submitBtn" disabled><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Send</button>
-          <p style="font-size:12px;color:var(--sub);margin-top:14px">Pressing Send opens your email client with the details filled in.<br>Send that message and we have received it.</p>
-        </div>
-      </form>
+      <!-- フォーム（formrun）は日本語版だけ。英語版はメールで受ける。送信先は contact@odonata.co.jp -->
+      <div class="center">
+        <h2 class="callout-h">Email us</h2>
+        <p style="margin:10px 0 22px">Tell us your name, your organisation and what you would like to discuss.</p>
+        <a class="btn btn-blue" href="mailto:contact@odonata.co.jp?subject=Enquiry%20from%20the%20website"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> contact@odonata.co.jp</a>
+      </div>
     </div>
   </div>
 </section>
@@ -292,7 +239,7 @@
       <svg class="ic cic"><use href="#i-doc"/></svg>
       <div>
         <h2 class="callout-h">Pricing</h2>
-        <p>We do not publish prices. After hearing about your club, we propose an approach and a cost that fit. Choose &ldquo;Request an overview of your services&rdquo; and we will email you the details, the features and how a rollout works. It is not sent automatically.</p>
+        <p>We do not publish prices. After hearing about your club, we propose an approach and a cost that fit. Ask for an overview of our services in your message and we will email you the details, the features and how a rollout works. It is not sent automatically.</p>
         <p style="margin-top:8px">If you would like to see what the platform produces first, the <a href="/en/research.html" style="color:var(--color-primary-strong);font-weight:700">results from our pilot</a> are a good place to start.</p>
       </div>
     </div>
@@ -368,71 +315,5 @@
 <!-- /#partial:footer -->
 
 <script src="/assets/site.js"></script>
-<script>
-  // 送付先（2026-12-21 に共有アドレス contact@ へ差し替え。メンバー全員に届く）
-  const CONTACT_TO = 'contact@odonata.co.jp';
-
-  // URLパラメータで目的を事前選択（?purpose=doc|analysis|demo|media|research|other）
-  (function(){
-    const map = {
-      doc: '資料請求', service: 'サービスについて', analysis: 'サービスについて',
-      onboarding: '導入・実証について', media: '取材・メディア',
-      research: '共同研究・連携', other: 'その他'
-    };
-    const p = new URLSearchParams(location.search).get('purpose');
-    if (p && map[p]) {
-      const sel = document.getElementById('f-purpose');
-      [...sel.options].forEach(o => { if (o.value === map[p]) sel.value = o.value; });
-    }
-  })();
-
-  // 同意チェックで送信ボタンを有効化（日本語版と同じ挙動）
-  const consent = document.getElementById('f-consent');
-  const submitBtn = document.getElementById('submitBtn');
-  consent.addEventListener('change', () => { submitBtn.disabled = !consent.checked; });
-
-  // 送信 → メール作成画面（日本語版と同じ暫定実装）
-  const errBox = document.getElementById('formError');
-  const REQUIRED = [['f-purpose','What is this about?'],['f-org','Organisation'],
-                    ['f-cat','Type of organisation'],['f-name','Name'],['f-email','Email']];
-
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    // どの項目で何が起きたかをテキストで具体的に示す
-    const missing = REQUIRED.filter(([id]) => !document.getElementById(id).value.trim());
-    const mail = document.getElementById('f-email').value.trim();
-    const errs = missing.map(([, label]) => 'Please enter your ' + label.toLowerCase() + '.');
-    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
-      errs.push('Please enter a valid email address.');
-    }
-    if (errs.length) {
-      errBox.innerHTML = '<strong>Please check the form</strong><ul>' +
-        errs.map(t => '<li>' + t + '</li>').join('') + '</ul>';
-      errBox.hidden = false;
-      errBox.setAttribute('tabindex', '-1');
-      errBox.focus();
-      if (missing.length) document.getElementById(missing[0][0]).focus();
-      return;
-    }
-    errBox.hidden = true;
-    // 送信完了をアクセス解析へ通知（odonata:lead → generate_lead）
-    const leadOpt = document.getElementById('f-purpose').selectedOptions[0];
-    document.dispatchEvent(new CustomEvent('odonata:lead', { detail: { purpose: leadOpt ? leadOpt.dataset.lead : '' } }));
-    const v = id => document.getElementById(id).value.trim();
-    const purpose = v('f-purpose');
-    const subject = `[${purpose}] ${v('f-org')} — ${v('f-name')}`;
-    const body = [
-      'Sent from the Odonata contact form', '',
-      `About: ${purpose}`,
-      `Organisation: ${v('f-org')}`,
-      `Type of organisation: ${v('f-cat')}`,
-      `Name: ${v('f-name')}`,
-      `Email: ${v('f-email')}`,
-      `Role: ${v('f-role') || '(not given)'}`, '',
-      'Message:', v('f-msg') || '(not given)'
-    ].join('\n');
-    location.href = `mailto:${CONTACT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-</script>
 </body>
 </html>

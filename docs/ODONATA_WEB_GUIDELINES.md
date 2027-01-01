@@ -588,7 +588,7 @@ DADS のフォーカスカラー（Yellow-300 と Black の2重構造）に準�
 - **MUST**：入力に制限時間を設けない。
 - **MUST**：送信ボタンにアクセシブルな名前を付ける。
 - **MUST**：送信完了時に `odonata:lead` イベントを `document` に dispatch する（GA4 の `generate_lead` 計測のため）。
-- **SHOULD**：フォームの送信方式を変更する場合（現在は `mailto:` による暫定実装）、送信先・保存先・保存期間をプライバシーポリシーに反映する。
+- **SHOULD**：フォームの送信方式を変更する場合（2027-01 から formrun の埋め込み。英語版はメール）、送信先・保存先・保存期間をプライバシーポリシーに反映する。
 
 ## 7-5. Modal / Dropdown
 
@@ -880,7 +880,7 @@ Odonata のブランドモチーフである「点と点が線でつながって
 
 ## 12-4. サードパーティ
 
-- **MUST**：現在読み込んでいるサードパーティは **Google Fonts と GA4（gtag.js）の2つのみ。** 追加する場合は、LCP / INP への影響を計測してから判断する。
+- **MUST**：現在読み込んでいるサードパーティは **Google Fonts・GA4（gtag.js）・Microsoft Clarity と、`contact.html` だけで読み込む formrun（フォーム）のみ。** 追加する場合は、LCP / INP への影響を計測してから判断する。
 - **MUST**：GA4 は `async` で読み込む。
 
 ## 12-5. CSS
