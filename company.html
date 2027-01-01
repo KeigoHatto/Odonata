@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Odonata">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="会社情報｜Odonata（オドナータ）">
-<meta property="og:description" content="Odonata（オドナータ）の会社情報です。筑波大学の博士課程で研究を続けるメンバーと、サッカーの現場に立ってきたメンバーが集まって立ち上げた会社です。研究・分析・実装のすべてを同じチームの中で行っています。社名の由来、メンバー、沿革を掲載しています。">
+<meta property="og:description" content="株式会社Odonata（オドナータ）の会社情報です。スポーツチームのデータ分析を行う会社で、いまはサッカーを中心に、GPS・体調・試合などのデータを組み合わせ、つながりごと読み解いて、現場の判断を支えています。メンバーや沿革を掲載しています。">
 <meta property="og:url" content="https://odonata.co.jp/company.html">
 <meta property="og:image" content="https://odonata.co.jp/assets/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -87,7 +87,7 @@
   })();
 </script>
 <!-- /#partial:analytics -->
-<meta name="description" content="Odonata（オドナータ）の会社情報です。筑波大学の博士課程で研究を続けるメンバーと、サッカーの現場に立ってきたメンバーが集まって立ち上げた会社です。研究・分析・実装のすべてを同じチームの中で行っています。社名の由来、メンバー、沿革を掲載しています。">
+<meta name="description" content="株式会社Odonata（オドナータ）の会社情報です。スポーツチームのデータ分析を行う会社で、いまはサッカーを中心に、GPS・体調・試合などのデータを組み合わせ、つながりごと読み解いて、現場の判断を支えています。メンバーや沿革を掲載しています。">
 <link rel="icon" href="assets/favicon.ico?v=20261222" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261222">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261222">
@@ -154,6 +154,7 @@
   .members.detail .career li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;
     border-radius:50%;background:var(--blue)}
   /* 会社概要・沿革 */
+  .center .co-lead{text-align:left} /* 5文以上の長文は中央揃えだと行頭が揃わず読みにくいため */
   .co-tbl{max-width:820px;margin:40px auto 0}
   .co-tbl .tbl th{width:180px}
   @media(max-width:560px){.co-tbl .tbl th{width:110px}}
@@ -173,6 +174,41 @@
   .vision p{font-size:clamp(17px,2.4vw,22px);font-weight:800;color:var(--navy);line-height:2}
   .vision p .hl{color:var(--color-primary-strong)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "株式会社Odonata",
+  "legalName": "株式会社Odonata",
+  "alternateName": ["Odonata", "オドナータ"],
+  "foundingDate": "2026-10-13",
+  "url": "https://odonata.co.jp/",
+  "logo": "https://odonata.co.jp/assets/odonata-logo.png",
+  "description": "株式会社Odonata（オドナータ）は、スポーツチームのデータ分析を行う会社です。いまはサッカーを中心に、GPS・体調・試合などのデータを組み合わせ、つながりごと読み解いて、現場の判断を支えています。研究者と現場経験者のチームで、クラブごとの課題に合わせた分析の設計・実行から、データの活かし方の提案まで、現場と一緒に進めます。その分析を日々の判断に使えるよう、Webアプリ（データプラットフォーム）も提供しています。筑波大学蹴球部で実証を行っています。所在地は茨城県つくば市です。",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP",
+    "addressRegion": "茨城県",
+    "addressLocality": "つくば市"
+  },
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "茨城県つくば市"
+  },
+  "sameAs": [
+    "https://x.com/Odonata_sports",
+    "https://www.instagram.com/odonata_sports/"
+  ],
+  "knowsAbout": [
+    "スポーツのデータ分析",
+    "サッカーのデータ分析",
+    "傷害リスク予測",
+    "ネットワーク分析",
+    "コンディション管理",
+    "スポーツデータプラットフォーム"
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -312,7 +348,7 @@
         こうした要素は<strong>相互に影響し合い</strong>、その関係性の中で、試合の流れやプレーの可能性は常に変化しています。
       </p>
       <p>
-        Odonata は、その複雑な世界を多角的に読み解くためのツールです。選手にもチームにも、唯一の正解はありません。同じ練習が全員に効くわけでも、同じ基準で全員を測れるわけでもない。だから私たちは、スポーツに<strong>もっと多様な正解</strong>があっていいと考えています。
+        Odonata は、その複雑な世界を多角的に読み解き、現場と一緒に分析をつくる会社です。選手にもチームにも、唯一の正解はありません。同じ練習が全員に効くわけでも、同じ基準で全員を測れるわけでもない。だから私たちは、スポーツに<strong>もっと多様な正解</strong>があっていいと考えています。
       </p>
       <p>
         目に見える現象にとどまらず、その背後にある構造、<strong>変化の兆し</strong>、関係性の連鎖を捉えることで、
@@ -429,6 +465,7 @@
     <div class="center">
 
       <h2 class="section-title">会社概要</h2>
+      <p class="section-lead co-lead">株式会社Odonata（オドナータ）は、スポーツチームのデータ分析を行う会社です。いまはサッカーを中心に、GPS・体調・試合などのデータを組み合わせ、つながりごと読み解いて、現場の判断を支えています。研究者と現場経験者のチームで、クラブごとの課題に合わせた分析の設計・実行から、データの活かし方の提案まで、現場と一緒に進めます。その分析を日々の判断に使えるよう、Webアプリ（データプラットフォーム）も提供しています。筑波大学蹴球部で実証を行っています。所在地は茨城県つくば市です。</p>
     </div>
     <!-- 横スクロールする器はこの div（.tbl-scroll）で、表自体は min-width:560px で
          中に収まっている。キーボードでもスクロールできるよう、器のほうを
