@@ -227,66 +227,13 @@
   <div class="wrap">
     <div class="form-card reveal">
       <!--
-        フォーム送信ツール（formrun / HubSpot 無料版等）の導入後は、
-        この form の action をツールのエンドポイントに差し替えてください。
-        現在は暫定として、送信ボタンでメール作成画面（mailto:）を開く方式です。
-        送付先アドレスは下の CONTACT_TO（contact@odonata.co.jp）。
+        フォーム本体は formrun（@odonata-contact）。項目・通知先（contact@odonata.co.jp）・色は formrun の管理画面で変える。
+        送信が終わると contact-thanks.html へ移動し、そこで generate_lead を計測する。
+        埋め込みできるページは formrun 側に登録したURLだけ（ページのURLを変えたら登録も直す）。
       -->
-      <form id="contactForm" novalidate>
-        <!-- 入力エラーはここにテキストで具体的に表示し、支援技術にも通知する -->
-        <div id="formError" class="form-error" role="alert" aria-live="assertive" hidden></div>
-        <div class="form-row">
-          <label for="f-purpose">お問い合わせの目的<span class="req">必須</span></label>
-          <select id="f-purpose" required>
-            <option value="資料請求" data-lead="doc">資料請求</option>
-            <option value="サービスについて" data-lead="service">サービスについて</option>
-            <option value="導入・実証について" data-lead="onboarding">導入・実証について</option>
-            <option value="取材・メディア" data-lead="media">取材・メディア</option>
-            <option value="共同研究・連携" data-lead="research">共同研究・連携</option>
-            <option value="その他" data-lead="other">その他</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="f-org">所属チーム・組織名<span class="req">必須</span></label>
-          <input id="f-org" data-clarity-mask="true" type="text" required placeholder="例）◯◯FC／◯◯大学サッカー部">
-        </div>
-        <div class="form-row">
-          <label for="f-cat">カテゴリ<span class="req">必須</span></label>
-          <select id="f-cat" required>
-            <option value="">選択してください</option>
-            <option>プロ・Jリーグ系クラブ</option>
-            <option>大学</option>
-            <option>高校</option>
-            <option>中学・ジュニアユース</option>
-            <option>メディア・研究機関</option>
-            <option>その他</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="f-name">氏名<span class="req">必須</span></label>
-          <input id="f-name" data-clarity-mask="true" type="text" required placeholder="例）山田 太郎">
-        </div>
-        <div class="form-row">
-          <label for="f-email">メールアドレス<span class="req">必須</span></label>
-          <input id="f-email" data-clarity-mask="true" type="email" required placeholder="例）example@club.jp">
-        </div>
-        <div class="form-row">
-          <label for="f-role">役職・立場<span class="opt">任意</span></label>
-          <input id="f-role" data-clarity-mask="true" type="text" placeholder="例）監督／コーチ／トレーナー／強化担当">
-        </div>
-        <div class="form-row">
-          <label for="f-msg">相談内容<span class="opt">任意</span></label>
-          <textarea id="f-msg" data-clarity-mask="true" placeholder="例）GPSと紙のコンディション記録があるのですが、活用できていません。何から始めればよいか相談したいです。"></textarea>
-        </div>
-        <label class="form-consent">
-          <input type="checkbox" id="f-consent">
-          <span><a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意の上、送信します。取得した個人情報はお問い合わせへの対応・資料送付の目的にのみ利用します。</span>
-        </label>
-        <div class="center">
-          <button type="submit" class="btn btn-blue" id="submitBtn" disabled><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> 送信する</button>
-          <p style="font-size:12px;color:var(--sub);margin-top:14px">送信ボタンを押すと、入力内容を記載したメール作成画面が開きます。<br>そのまま送信いただければ受付完了です。</p>
-        </div>
-      </form>
+      <div class="formrun-embed" id="formrunEmbed" data-formrun-form="@odonata-contact" data-formrun-redirect="true"></div>
+      <noscript><p style="text-align:center">フォームの表示には JavaScript が必要です。お手数ですが、下のメールアドレスへご連絡ください。</p></noscript>
+      <p style="font-size:13px;color:var(--sub);margin-top:18px;text-align:center">フォームが表示されない場合は、<a href="mailto:contact@odonata.co.jp" style="color:var(--color-primary-strong);font-weight:700">contact@odonata.co.jp</a> へメールでご連絡ください。</p>
     </div>
   </div>
 </section>
@@ -378,70 +325,26 @@
 
 <script src="assets/site.js"></script>
 <script>
-  // 送付先（2026-12-21 に共有アドレス contact@ へ差し替え。メンバー全員に届く）
-  const CONTACT_TO = 'contact@odonata.co.jp';
-
-  // URLパラメータで目的を事前選択（?purpose=doc|analysis|demo|media|research|other）
-  (function(){
+  (function () {
+    const box = document.getElementById('formrunEmbed');
+    // URLパラメータで目的を事前選択（?purpose=doc|analysis|onboarding|media|research|other）。
+    // _field_2 は formrun 側の「お問い合わせの目的」。formrun の読み込みより前に指定する
     const map = {
       doc: '資料請求', service: 'サービスについて', analysis: 'サービスについて',
       onboarding: '導入・実証について', media: '取材・メディア',
       research: '共同研究・連携', other: 'その他'
     };
     const p = new URLSearchParams(location.search).get('purpose');
-    if (p && map[p]) {
-      const sel = document.getElementById('f-purpose');
-      [...sel.options].forEach(o => { if (o.value === map[p]) sel.value = o.value; });
-    }
+    if (p && Object.hasOwn(map, p)) { box.dataset.formrunForm += '?_field_2=' + encodeURIComponent(map[p]); }
+    // 読み上げソフト向けに、埋め込まれたフォームへ名前を付ける
+    new MutationObserver(() => {
+      const f = box.querySelector('iframe');
+      if (f) { f.title = '資料請求・お問い合わせフォーム'; }
+    }).observe(box, { childList: true });
+    // 完了ページでの計測用の目印（完了ページを直接開いた・再読み込みしたときに数えないため）
+    try { sessionStorage.setItem('odonata:form', '1'); } catch (e) { /* 保存できない環境では計測しない */ }
   })();
-
-  // 同意チェックで送信ボタンを有効化
-  const consent = document.getElementById('f-consent');
-  const submitBtn = document.getElementById('submitBtn');
-  consent.addEventListener('change', () => { submitBtn.disabled = !consent.checked; });
-
-  // 送信 → メール作成画面（フォームツール導入までの暫定）
-  const errBox = document.getElementById('formError');
-  const REQUIRED = [['f-purpose','お問い合わせの目的'],['f-org','所属チーム・組織名'],
-                    ['f-cat','カテゴリ'],['f-name','氏名'],['f-email','メールアドレス']];
-
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    // どの項目で何が起きたかをテキストで具体的に示す
-    const missing = REQUIRED.filter(([id]) => !document.getElementById(id).value.trim());
-    const mail = document.getElementById('f-email').value.trim();
-    const errs = missing.map(([, label]) => label + 'が入力されていません。');
-    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
-      errs.push('メールアドレスの形式が正しくありません。');
-    }
-    if (errs.length) {
-      errBox.innerHTML = '<strong>入力内容をご確認ください</strong><ul>' +
-        errs.map(t => '<li>' + t + '</li>').join('') + '</ul>';
-      errBox.hidden = false;
-      errBox.setAttribute('tabindex', '-1');
-      errBox.focus();
-      if (missing.length) document.getElementById(missing[0][0]).focus();
-      return;
-    }
-    errBox.hidden = true;
-    // 送信完了をアクセス解析へ通知（計測は partials/analytics.html 側で受ける）
-    const leadOpt = document.getElementById('f-purpose').selectedOptions[0];
-    document.dispatchEvent(new CustomEvent('odonata:lead', { detail: { purpose: leadOpt ? leadOpt.dataset.lead : '' } }));
-    const v = id => document.getElementById(id).value.trim();
-    const purpose = v('f-purpose');
-    const subject = `【${purpose}】${v('f-org')} ${v('f-name')}様より`;
-    const body = [
-      'Odonata お問い合わせフォームより', '',
-      `■ 目的：${purpose}`,
-      `■ 所属チーム・組織名：${v('f-org')}`,
-      `■ カテゴリ：${v('f-cat')}`,
-      `■ 氏名：${v('f-name')}`,
-      `■ メールアドレス：${v('f-email')}`,
-      `■ 役職・立場：${v('f-role') || '（未記入）'}`, '',
-      '■ 相談内容：', v('f-msg') || '（未記入）'
-    ].join('\n');
-    location.href = `mailto:${CONTACT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
 </script>
+<script src="https://sdk.form.run/js/v2/embed.js"></script>
 </body>
 </html>
