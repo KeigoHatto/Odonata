@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-21T14:49:10.766Z",
+ "generatedAt": "2027-01-01T11:47:38.379Z",
  "summary": {
   "error": 0,
-  "warn": 34,
-  "pages": 24,
+  "warn": 31,
+  "pages": 25,
   "byRule": {
    "description-length": {
     "error": 0,
-    "warn": 16
+    "warn": 13
    },
    "title-length": {
     "error": 0,
@@ -22,13 +22,6 @@
    "file": "approach.html",
    "line": 90,
    "message": "description が 120.5字（全角換算）（目安 80〜120）"
-  },
-  {
-   "level": "warn",
-   "rule": "description-length",
-   "file": "company.html",
-   "line": 90,
-   "message": "description が 122.5字（全角換算）（目安 80〜120）"
   },
   {
    "level": "warn",
@@ -96,13 +89,6 @@
   {
    "level": "warn",
    "rule": "description-length",
-   "file": "index.html",
-   "line": 91,
-   "message": "description が 149字（全角換算）（目安 80〜120）"
-  },
-  {
-   "level": "warn",
-   "rule": "description-length",
    "file": "privacy.html",
    "line": 90,
    "message": "description が 60字（全角換算）（目安 80〜120）"
@@ -113,13 +99,6 @@
    "file": "service-analysis.html",
    "line": 90,
    "message": "description が 120.5字（全角換算）（目安 80〜120）"
-  },
-  {
-   "level": "warn",
-   "rule": "description-length",
-   "file": "service-platform.html",
-   "line": 90,
-   "message": "description が 128字（全角換算）（目安 80〜120）"
   },
   {
    "level": "warn",
